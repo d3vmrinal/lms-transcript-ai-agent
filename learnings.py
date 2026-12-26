@@ -9,8 +9,12 @@ The pool depends on what the user picked:
   module chosen  -> that module's cards              rotate every 18s
   course only    -> every module of that course      rotate every 22s
   term only      -> every course in the term         rotate every 30s
-If the chosen scope has no cards yet, it falls back to the wider scope, and
-finally to any cards at all, so the user always sees something.
+If the chosen scope has fewer than MIN_POOL cards, it adds shuffled cards from the
+wider scope, and finally from any course, so nobody stares at one card on repeat.
+
+learnings.json has two lists:
+  modules  written by generate_learnings.py, about 10 per module
+  picked   short real-world stories chosen by hand; generate_learnings.py leaves them alone
 """
 
 import json
@@ -19,6 +23,7 @@ import random
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "learnings.json")
 INTERVALS = {"module": 18, "course": 22, "term": 30}
+MIN_POOL = 8
 
 _cache = {"mtime": None, "data": {"modules": {}}}
 
@@ -42,12 +47,13 @@ def _cards(match):
         if match(entry):
             for c in entry["learnings"]:
                 out.append({**c, "course": entry["course"], "module": entry["module"]})
+    out += [c for c in _load().get("picked", []) if match(c)]
     return out
 
 
 def get_pool(term_courses=None, course=None, module=None, seed=None):
-    """Returns (cards, seconds_per_card). Cards are shuffled for course/term scope
-    (stable per seed) and kept in lecture order for a single module."""
+    """Returns (cards, seconds_per_card). Every scope is shuffled, in an order that stays
+    the same for one visitor (seed). Cards from the chosen scope always come first."""
     term_courses = set(term_courses or [])
     attempts = []
     if course and module:
@@ -58,13 +64,18 @@ def get_pool(term_courses=None, course=None, module=None, seed=None):
         attempts.append(("term", lambda e: e["course"] in term_courses))
     attempts.append(("term", lambda e: True))
 
+    pool, seen, every = [], set(), None
     for scope, match in attempts:
-        cards = _cards(match)
-        if cards:
-            if scope != "module":
-                random.Random(seed).shuffle(cards)
-            return cards, INTERVALS[scope]
-    return [], INTERVALS["term"]
+        cards = [c for c in _cards(match) if c["text"] not in seen]
+        if not cards:
+            continue
+        random.Random(seed).shuffle(cards)
+        pool += cards
+        seen.update(c["text"] for c in cards)
+        every = every or INTERVALS[scope]
+        if len(pool) >= MIN_POOL:
+            break
+    return pool, every or INTERVALS["term"]
 
 
 def card_at(pool, seconds_waited, every):
