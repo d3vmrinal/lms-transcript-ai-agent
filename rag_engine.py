@@ -260,6 +260,24 @@ _REFERS_BACK = re.compile(
     re.I)
 
 
+# "What is beta and why do people use it?": "it" is beta, not something from earlier in the chat.
+_OWN_TOPIC = re.compile(r"^\W*(?:(?:what|who)(?:'s|\s+is|\s+are|\s+was|\s+were)|define|explain|tell me about)\s+"
+                        r"(.+?)\s*(?:[,.?!;]|\band\b|\bbut\b)(.*)$", re.I | re.S)
+_ONLY_POINTS = re.compile(r"\b(it|its|they|them|their|that|this|these|those)\b", re.I)
+_NEEDS_A_TOPIC = re.compile(r"\b(formula|use|uses|benefits?|advantages?|disadvantages?|limitations?|problems?|importance"
+                            r"|reasons?|risks?|role|purpose|impact|effects?|types?|difference|assumptions?|pros|cons)\b", re.I)
+
+
+def leans_on_chat(question):
+    """True when a question can't be understood without what came before it."""
+    if not _REFERS_BACK.search(question):
+        return False
+    m = _OWN_TOPIC.match(question)
+    if not m or _REFERS_BACK.search(m.group(1)) or _NEEDS_A_TOPIC.search(m.group(1)):
+        return True
+    return bool(_REFERS_BACK.search("x " + _ONLY_POINTS.sub(" ", m.group(2))))
+
+
 # "Elaborate the second component" also needs the chat, though not a rewrite.
 _COUNTS = re.compile(r"\b(first|second|third|fourth|fifth|last|next)\b", re.I)
 
@@ -321,7 +339,7 @@ def _turn_referred_to(question, history):
 def standalone_question(session, question):
     """'how are they different?' -> 'How is IRR different from WACC?'
     Questions that already stand on their own are returned as they are, with no LLM call."""
-    if not session.history or not _REFERS_BACK.search(question):
+    if not session.history or not leans_on_chat(question):
         return question
     recent = " | ".join(t["standalone"] for t in session.history[-3:])
     far = _turn_referred_to(question, session.history)
@@ -576,6 +594,26 @@ def never_mentioned(question, course, module, term_courses):
     return not any(w in known or (len(w) > 6 and difflib.get_close_matches(w, known, 1, 0.85)) for w in words)
 
 
+TOO_FAR = 0.92      # lecture questions mostly score 0.4-0.9, random ones 0.92-1.3 (lower = closer)
+
+
+_ABOUT_STUDY = _key_words("important questions question exam exams quiz test tests course module lecture lectures "
+                          "professor teacher summary chapter topic topics learn study")
+
+
+def off_topic(question, hits):
+    """True for "what is apple pie?": nothing in the lectures is close to it AND the 5 best
+    lectures never use one of its words. Either sign alone also catches real questions, so both are needed."""
+    if min(h["distance"] for h in hits) < TOO_FAR:
+        return False
+    if {w.upper() for w in re.findall(r"[A-Za-z]+", question)} & _SHORT_FORMS:
+        return False
+    near = [h["lecture_id"] for h in hits[:5]]
+    known = set().union(*(_key_words(f"{found[1]} {found[2]}") for found in map(_load_lecture, near)))
+    return any(w not in known and not (len(w) > 6 and difflib.get_close_matches(w, known, 1, 0.85))
+               for w in _key_words(question) - _NO_TOPIC - _ABOUT_STUDY)
+
+
 def _best_part(context, question, limit=5000):
     """The stretch of an earlier lecture that shares most words with the question."""
     if len(context) <= limit:
@@ -605,10 +643,12 @@ def prepare(session, question, term_courses):
         return None
 
     best_id, title, context, sources, hits = result
+    if off_topic(asked, hits):
+        return None
     same = best_id == session.lecture_id
     # Old messages only help when the question leans on them. Otherwise a small model gets
     # distracted: "Give me SWOT analysis" failed half the time after a chat about something else.
-    needs_chat = bool(_REFERS_BACK.search(question) or _COUNTS.search(question))
+    needs_chat = bool(leans_on_chat(question) or _COUNTS.search(question))
     before = (session.lecture_id, session.lecture_title, session.context, session.sources)
     earlier, earlier_sources = "", []
     if session.history and asked != question:

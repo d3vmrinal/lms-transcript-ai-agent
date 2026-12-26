@@ -77,6 +77,15 @@ for q in ("Give me Swot analysis", "Give me PESTEL analysis"):
     words = "".join(v for k, v in eng.answer_events(s4, q, T4) if k == "token")
     check(f"answers: {q}", words and not eng.is_not_covered(words), words[:60])
 
+# 2d. "What is apple pie and when do people have them?" was answered with WACC on 26 Dec
+s5 = eng.Session(course="Corporate Finance")
+s5.history = [{"question": "What is WACC?", "answer": "WACC is the average cost of capital.",
+               "standalone": "What is WACC?", "lecture_id": None}]
+for q in ("what is apple pie and when do people have them?", "Who won the IPL?", "What is the capital of France?"):
+    check(f"random question is not covered: {q}", eng.prepare(s5, q, ["Corporate Finance"]) is None)
+for q, want in [("What is beta and why does it matter?", False), ("What is IRR then? And how are they different?", True)]:
+    check(f"{'needs' if want else 'does not need'} the chat: {q}", eng.leans_on_chat(q) == want)
+
 # 3. The chat that went wrong on 26 Dec
 CF = "Corporate Finance"
 s = eng.Session(course=CF)
