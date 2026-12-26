@@ -42,13 +42,27 @@ check("'the first thing' points at question 1",
       eng._turn_referred_to("how is it different from the first thing we discussed?", past) is past[0])
 check("not covered", eng.is_not_covered("Debit isn't in this transcript.\n\n" + eng.NOT_FOUND))
 check("a real answer still counts", not eng.is_not_covered("x" * 400 + eng.NOT_FOUND))
-check("SEO in Corporate Finance", "seasoned equity" in eng.spell_out("What is an SEO?", (), "Corporate Finance"))
-check("SEO in marketing", "search engine" in eng.spell_out("What is SEO?", (), "Digital Marketing Strategy"))
+check("SEO in Corporate Finance", "seasoned equity" in eng.spell_out("What is an SEO?", (), ["Corporate Finance"]))
+check("SEO in marketing", "search engine" in eng.spell_out("What is SEO?", (), ["Digital Marketing Strategy"]))
 
 CF_SCOPE = ("Corporate Finance", None, ["Corporate Finance"])
 check("debit is never mentioned", eng.never_mentioned("What does debit mean?", *CF_SCOPE))
 for q in ["What is WACC?", "what is diversifcation", "What is beta?", "Why do companies buy back shares?"]:
     check(f"covered: {q}", not eng.never_mentioned(q, *CF_SCOPE))
+
+T4, T6, T7 = (eng.available_courses(f"Term {n}") for n in (4, 6, 7))
+for q, course, courses, covered in [
+    ("What is WACC?", "Critical Thinking", T7, False),
+    ("What is WACC?", None, T7, True),
+    ("What are the components of SEO?", None, T6, False),
+    ("What are the components of SEO?", None, T4, True),
+    ("What is SEO?", None, T7, True),
+    ("What is GDP?", "Principles of Macroeconomics", [], True),
+]:
+    check(f"{'covered' if covered else 'not covered'}: {q} in {course or 'all of ' + courses[-1]}'s term",
+          eng.never_mentioned(q, course, None, courses) != covered)
+r = eng.retrieve("What is SEO?", None, None, T7)
+check("SEO across Term 7 finds the finance lecture", "SEOs" in r[1], r[1])
 
 # 3. The chat that went wrong on 26 Dec
 CF = "Corporate Finance"

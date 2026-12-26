@@ -379,11 +379,27 @@ COURSE_ABBREVIATIONS = {
 }
 
 
-def spell_out(question, titles=(), course=None):
+def _names_for(courses):
+    """Short form -> full name for the selected courses. If two of them use the same letters
+    for different things, that short form is left out, so it's searched as typed."""
+    names = dict(ABBREVIATIONS)
+    meanings = {}
+    for c in courses:
+        for short, name in COURSE_ABBREVIATIONS.get(c, {}).items():
+            meanings.setdefault(short, set()).add(name)
+    for short, found in meanings.items():
+        if len(found) == 1:
+            names[short] = next(iter(found))
+        else:
+            names.pop(short, None)
+    return names
+
+
+def spell_out(question, titles=(), courses=()):
     """'What is WACC?' -> 'What is WACC (weighted average cost of capital)?'
     Left alone when a lecture title already uses the short form ("Pitfalls of IRR"):
     there the short form matches better by itself."""
-    names = {**ABBREVIATIONS, **COURSE_ABBREVIATIONS.get(course, {})}
+    names = _names_for(courses)
     in_titles = set(re.findall(r"[a-z]+", " ".join(titles).lower()))
 
     def full(m):
@@ -458,7 +474,8 @@ def _load_lecture(lecture_id):
 def retrieve(question, course, module, term_courses):
     """Find the best lecture for the question and return all of its chunks, in order."""
     embedder, col, _ = _resources()
-    question = spell_out(question, _titles_in(course, module, tuple(term_courses)), course)
+    question = spell_out(question, _titles_in(course, module, tuple(term_courses)),
+                         [course] if course else term_courses)
 
     with _search_lock:
         q_emb = embedder.encode(
@@ -504,11 +521,35 @@ def _vocabulary(course, module, term_courses):
     return frozenset().union(*(_key_words(d) for d in docs)) if docs else frozenset()
 
 
+_SHORT_FORMS = set(ABBREVIATIONS).union(*COURSE_ABBREVIATIONS.values())
+
+
+@lru_cache(maxsize=64)
+def _short_forms_used(course, module, term_courses):
+    """Which known short forms the lectures in scope use, as letters or as the full name."""
+    _, col, _ = _resources()
+    with _search_lock:
+        got = col.get(where=build_filter(course, module, list(term_courses)), include=["documents", "metadatas"])
+    text = " ".join(got["documents"] + [m["lecture_title"] for m in got["metadatas"]]).lower().replace("z", "s")
+    text = re.sub(r"\s+", " ", text)
+    names = _names_for([course] if course else term_courses)
+    return frozenset(s for s in _SHORT_FORMS
+                     if re.search(rf"\b{s.lower()}s?\b", text) or (s in names and names[s] in text))
+
+
 def never_mentioned(question, course, module, term_courses):
     """True when none of the question's topic words occur in any lecture in scope ("debit" in
     Corporate Finance). Left to itself, the model sometimes answers those from its own
-    knowledge. Longer words get some slack for typos."""
-    words = _key_words(spell_out(question, course=course)) - _NO_TOPIC
+    knowledge. Longer words get some slack for typos.
+
+    A known short form decides by itself: "What are the components of SEO?" isn't covered by
+    a course that never uses SEO, even though it does use the word "components"."""
+    asked = {w.upper() for w in re.findall(r"[A-Za-z]+", question)}
+    asked = {w if w in _SHORT_FORMS else w[:-1] for w in asked} & _SHORT_FORMS      # SEOs -> SEO
+    if asked:
+        return not asked & _short_forms_used(course, module, tuple(term_courses))
+
+    words = _key_words(question) - _NO_TOPIC
     if not words:
         return False
     known = _vocabulary(course, module, tuple(term_courses))

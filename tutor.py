@@ -297,7 +297,8 @@ if ss.active is not None:
     drive(ss.active)
     st.rerun()
 
-typed = st.chat_input("Ask about your lectures...", disabled=busy,
+typed = st.chat_input("Ask about your lectures..." if course else
+                      "Select a term and course on the left for better answers", disabled=busy,
                       max_chars=security.MAX_QUESTION_CHARS)
 question = re.sub(r"\s+", " ", typed or starter or "").strip()[:security.MAX_QUESTION_CHARS]
 if question:
