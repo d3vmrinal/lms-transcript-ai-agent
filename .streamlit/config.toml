@@ -1,0 +1,34 @@
+[server]
+headless = true
+port = 8501
+# Only reachable from this computer; the Cloudflare tunnel forwards public traffic to it.
+address = "127.0.0.1"
+enableCORS = true
+enableXsrfProtection = true
+maxUploadSize = 1
+# Restart the app after editing code (Ctrl+C, then start it again)
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+# Visitors never see code or file paths if something breaks; details go to data/streamlit.log
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#B01116"
+backgroundColor = "#FBF9F6"
+secondaryBackgroundColor = "#F1EDE7"
+textColor = "#2B2523"
+borderColor = "#E3DCD3"
+baseRadius = "10px"
+headingFont = "Georgia, 'Times New Roman', serif"
+
+[theme.sidebar]
+backgroundColor = "#7A0F14"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2B2523"
+borderColor = "#D9D2CA"

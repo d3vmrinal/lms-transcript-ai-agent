@@ -1,0 +1,81 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+query.py
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# =========================
+# LMS scraped / generated data
+# =========================
+output/
+extracted_output/
+cleaned_output/
+st_chunked_output/
+embeddings/
+notebooklm_pdfs/
+module_reports/
+logs/
+
+# Vector databases
+vector_db/
+LMS_VectorDB/
+
+# =========================
+# Browser / local user data
+# =========================
+user_data/
+
+# =========================
+# Logs / temporary files
+# =========================
+*.log
+temp_terminal_logs.txt
+
+# =========================
+# Secrets / environment
+# =========================
+.env
+*.env
+
+# =========================
+# Export zips
+# =========================
+*.zip
+
+# =========================
+# OS / editor
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+Notes
+Analysis.txt
+*logs*.txt
+# Local snapshots
+_snapshots/
+
+# Learnings generator cache
+learnings_cache/
+learnings.json
+
+# App runtime data (form responses, kill switch state)
+data/
+
+# Downloaded tools
+bin/
+
+# Personal / one-off files
+*.pdf
+test.html
+versions.txt
+requirements-windos-full.txt
+yo.txt
+benchmark_results.json

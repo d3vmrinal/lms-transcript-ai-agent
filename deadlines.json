@@ -1,0 +1,16 @@
+{
+  "source": "Instincts",
+  "updated_at": "2026-11-18",
+  "timezone": "Asia/Kolkata",
+  "default_due_time": "22:30",
+  "items": [
+    {"course": "Term 6 Final Project", "title": "Phase 1", "due": "2026-12-01"},
+    {"course": "Term 6 Final Project", "title": "Phase 2", "due": "2026-12-16"},
+    {"course": "Term 6 Final Project", "title": "Phase 3", "due": "2027-01-01"},
+    {"course": "Supply Chain & Logistics", "title": "CLA", "repeat": "weekly", "next": "2026-11-25"},
+    {"course": "Business Research and Growth", "title": "CLA", "repeat": "weekly", "next": "2026-11-25"},
+    {"course": "Inclusive Business Model", "title": "Project 2 (group)", "due": "2026-11-25"},
+    {"course": "Software Product Management", "title": "Project submission", "due": "2026-12-16"},
+    {"course": "Macroeconomics", "title": "All 4 CLAs completed", "status": "done", "note": "Course ended in September"}
+  ]
+}
