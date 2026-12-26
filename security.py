@@ -88,7 +88,7 @@ class Limiter:
 # looser than per-tab ones.
 login_failures = Limiter(5, 15 * 60)            # per page + address
 admin_failures_total = Limiter(30, 15 * 60)     # everyone combined, admin page only
-questions_per_tab = Limiter(10, 5 * 60)
+questions_per_tab = Limiter(20, 5 * 60)
 questions_per_ip = Limiter(40, 10 * 60)
 forms_per_ip = Limiter(30, 10 * 60)
 
