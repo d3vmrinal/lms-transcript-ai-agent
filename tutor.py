@@ -59,6 +59,7 @@ if not password_gate("APP_PASSWORD", "app_ok", "Class password", allow_if_unset=
     st.stop()
 
 load_engine()
+ui.fit_phone()
 
 if "visitor_id" not in st.session_state:
     if st.session_state.get("app_ok"):
@@ -168,7 +169,8 @@ else:
     st.caption(" › ".join(x for x in scope if x))
 
 for i, m in enumerate(ss.messages):
-    with st.chat_message(m["role"]):
+    newest = i == len(ss.messages) - 1 and m["role"] == "assistant"
+    with st.container(key="last_answer" if newest else f"msg_{i}"), st.chat_message(m["role"]):
         st.markdown(m["content"])
         if m.get("meta"):
             st.caption(m["meta"])
@@ -184,7 +186,7 @@ def drive(active):
     seen = active.setdefault("cards", [])
     pool, every = learnings.get_pool(courses, course, module, seed=ss.visitor_id)
 
-    with st.chat_message("assistant"):
+    with st.container(key="live_answer"), st.chat_message("assistant"):
         status, body, tip = st.empty(), st.empty(), st.empty()
 
         def paint_tip(c):
@@ -298,6 +300,7 @@ if ss.active is not None:
     st.rerun()
 
 typed = st.chat_input("Ask about your lectures..." if course else
+                      "Select a term and course for better answers" if ui.on_phone() else
                       "Select a term and course on the left for better answers", disabled=busy,
                       max_chars=security.MAX_QUESTION_CHARS)
 question = re.sub(r"\s+", " ", typed or starter or "").strip()[:security.MAX_QUESTION_CHARS]

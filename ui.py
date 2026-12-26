@@ -60,9 +60,40 @@ h1 { font-weight: 600 !important; letter-spacing: -0.01em; }
 [class*="st-key-start_"] button > div { justify-content: flex-start; width: 100%; }
 [class*="st-key-start_"] button:hover { border-color: var(--accent); color: var(--accent); }
 
+/* "Finding the right lecture..." breathes while the tutor works */
+.st-key-live_answer [data-testid="stCaptionContainer"] p { animation: working 1.6s ease-in-out infinite; }
+@keyframes working { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .st-key-live_answer [data-testid="stCaptionContainer"] p { animation: none; } }
+
+/* ---------- phones only ---------- */
 @media (max-width: 640px) {
-  [data-testid="stMainBlockContainer"] { padding-top: 2.8rem; }
+  /* iPhones zoom the page when a text box has letters smaller than 16px */
+  input, textarea, select { font-size: 16px !important; }
+
+  /* the app fills exactly the space above the keyboard (measured by PHONE_JS) */
+  .stApp { position: fixed; top: var(--seen-top, 0px); bottom: auto; height: var(--seen-height, 100dvh); }
+  [data-testid="stAppViewContainer"], [data-testid="stAppViewContainer"] > div:has(> .stMain),
+  .stMain { height: 100% !important; min-height: 0 !important; max-height: 100%; }
+
+  /* the small arrow becomes a bar that is always visible */
+  [data-testid="stHeader"]:has([data-testid="stExpandSidebarButton"]) {
+    height: 46px; min-height: 46px; background: #FBF9F6; border-bottom: 1px solid var(--line); }
+  [data-testid="stHeader"]:has([data-testid="stExpandSidebarButton"]) div { width: 100%; }
+  [data-testid="stToolbar"] { padding: 0 .4rem; height: 46px; }
+  [data-testid="stExpandSidebarButton"] { width: 100%; height: 44px; display: flex; align-items: center;
+    justify-content: flex-start; gap: .45rem; padding: 0 .5rem; }
+  [data-testid="stExpandSidebarButton"] * { color: var(--accent) !important; }
+  [data-testid="stExpandSidebarButton"]::after { content: "Tap here to select courses"; color: var(--accent);
+    font-size: .95rem; font-weight: 600; white-space: nowrap; }
+
+  [data-testid="stMainBlockContainer"] { padding: 4rem 1rem 1rem; }
+  [data-testid="stBottomBlockContainer"] { padding: .4rem 1rem .8rem; }
+  [data-testid="stChatMessage"] { padding: .8rem .7rem; gap: .7rem; overflow-wrap: anywhere; }
   h1 { font-size: 1.9rem !important; }
+
+  /* room under the newest question, so it can move to the top while its answer appears below it */
+  .st-key-live_answer,
+  .stApp:not(:has(.st-key-live_answer)) .st-key-last_answer { min-height: calc(var(--seen-height, 100dvh) - 270px); }
 }
 </style>
 """
@@ -71,8 +102,50 @@ FOOTER = ("Answers come from a small AI model and can be wrong, so check importa
           "lecture. Independent student project, not an official IIM Bangalore tool.")
 
 
+# When the keyboard opens, a phone doesn't tell the page that it has less room, so the chat ends up
+# out of view. This measures what is really visible and hands it to the CSS above. It also moves
+# the chat to a question that was just sent. It never touches the keyboard.
+PHONE_JS = """
+<script>
+(() => {
+  if (window.tutorPhone) return;
+  window.tutorPhone = true;
+  const seen = window.visualViewport, root = document.documentElement.style;
+  const chat = () => document.querySelector('[data-testid="stAppScrollToBottomContainer"]');
+  const phone = () => window.innerWidth <= 640;
+  const toEnd = () => { const c = chat(); if (c) c.scrollTop = c.scrollHeight; };
+
+  function fit() {
+    if (!seen || !phone() || seen.scale > 1.05) return;      // leave pinch-zoom alone
+    const c = chat();
+    const atEnd = c && c.scrollHeight - c.scrollTop - c.clientHeight < 60;
+    root.setProperty('--seen-height', seen.height + 'px');
+    root.setProperty('--seen-top', seen.offsetTop + 'px');
+    if (atEnd) requestAnimationFrame(toEnd);
+  }
+  if (seen) { seen.addEventListener('resize', fit); seen.addEventListener('scroll', fit); fit(); }
+
+  let asked = 0;
+  new MutationObserver(() => {
+    const n = document.querySelectorAll('[data-testid="stChatMessageAvatarUser"]').length;
+    if (n > asked && phone()) [0, 120, 350, 700].forEach(ms => setTimeout(toEnd, ms));
+    asked = n;
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+"""
+
+
 def apply_style():
     st.html(CSS)
+
+
+def fit_phone():
+    st.html(PHONE_JS, unsafe_allow_javascript=True)
+
+
+def on_phone():
+    return bool(re.search(r"iPhone|Android.*Mobile", st.context.headers.get("User-Agent", "")))
 
 
 _MATH = re.compile(
