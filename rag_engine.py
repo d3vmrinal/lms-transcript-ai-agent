@@ -221,6 +221,7 @@ class Prepared:
     trimmed: bool = False
     question: str = ""          # the question with "it"/"they" filled in from the chat
     about_chat: bool = False    # "what was my first question?" - answered from the chat itself
+    needs_chat: bool = True     # False when the question stands on its own
     before: tuple | None = None # the lecture we were on, to go back to if this one had no answer
 
 
@@ -257,6 +258,25 @@ _REFERS_BACK = re.compile(
     r"|re|point|step|example|examples)\b"
     r"|^\s*(and|but|so|or|why|ok|okay|what about|how about|how so|when|where)\b",
     re.I)
+
+
+# "Elaborate the second component" also needs the chat, though not a rewrite.
+_COUNTS = re.compile(r"\b(first|second|third|fourth|fifth|last|next)\b", re.I)
+
+
+_GIVE_ME = re.compile(r"^\s*(please\s+)?((can|could|will)\s+(you|u)\s+)?(please\s+)?(give|tell|show)\s+(me\s+)?(about\s+)?(the\s+|an?\s+)?", re.I)
+_WANTS_SOMETHING_ELSE = re.compile(r"\b(examples?|lists?|summary|quiz|questions?|names?|reasons?|steps|points|details?|recipe|formula"
+                                   r"|how|why|what|when|where|who|which|difference|more|\d+)\b", re.I)
+
+
+def plain_question(question):
+    """'Give me SWOT analysis' -> 'Explain SWOT analysis'. The model reads the first as a job
+    (do a SWOT), finds no company to do it on, and says it found nothing. Only for bare topics:
+    'give me an example of ...' and similar stay as they are."""
+    topic = _GIVE_ME.sub("", question).strip()
+    if topic == question.strip() or not topic or len(topic.split()) > 6 or _WANTS_SOMETHING_ELSE.search(topic):
+        return question
+    return f"Explain {topic}"
 
 
 def is_about_chat(question):
@@ -586,6 +606,9 @@ def prepare(session, question, term_courses):
 
     best_id, title, context, sources, hits = result
     same = best_id == session.lecture_id
+    # Old messages only help when the question leans on them. Otherwise a small model gets
+    # distracted: "Give me SWOT analysis" failed half the time after a chat about something else.
+    needs_chat = bool(_REFERS_BACK.search(question) or _COUNTS.search(question))
     before = (session.lecture_id, session.lecture_title, session.context, session.sources)
     earlier, earlier_sources = "", []
     if session.history and asked != question:
@@ -605,7 +628,8 @@ def prepare(session, question, term_courses):
     session.lecture_title = title
     session.context = context
     session.sources = sources
-    return Prepared(earlier + context, sources + earlier_sources, same, hits, question=asked, before=before)
+    return Prepared(earlier + context, sources + earlier_sources, same, hits, question=asked,
+                    needs_chat=needs_chat, before=before)
 
 
 # ==========================
@@ -619,7 +643,8 @@ def _shorten(text, limit):
 def _history_text(history):
     """Recent turns. The latest answer is kept whole, older ones are shortened to save room."""
     text = ""
-    recent = history[-HISTORY_TURNS:]
+    # Its own "not found" replies are left out: a small model copies them.
+    recent = [t for t in history if not is_not_covered(t["answer"])][-HISTORY_TURNS:]
     for i, turn in enumerate(recent):
         answer = turn["answer"] if i == len(recent) - 1 else _shorten(turn["answer"], 600)
         text += f"\nStudent: {turn['question']}\nTutor: {answer}\n"
@@ -684,6 +709,7 @@ Instructions:
 
 - Answer directly.
 - Explain concepts in simple language.
+- If the student only names a topic, explain it from the transcript.
 - If multiple points are mentioned, use bullet points.
 - If the transcript gives a definition, quote it as closely as possible.
 - Do not add facts that are not supported by the transcript.
@@ -721,13 +747,14 @@ def stream_answer(session, question, prepared, stats=None):
         session.history.append({"question": question, "answer": counted, "standalone": question,
                                 "lecture_id": session.lecture_id})
         return
-    hist = _history_text(session.history)
+    history = session.history if prepared.needs_chat else []
+    hist = _history_text(history)
     context, trimmed = fit_context(prepared.context, question, hist)
     prepared.trimmed = trimmed
     if prepared.about_chat:
         prompt = build_chat_prompt(question, session.history)
     else:
-        prompt = build_prompt(question, context, session.history, prepared.question)
+        prompt = build_prompt(plain_question(question), context, history, prepared.question if history else None)
 
     parts = []
     guard = CopyGuard(prepared.context or session.context)

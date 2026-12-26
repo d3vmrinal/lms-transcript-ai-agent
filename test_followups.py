@@ -64,6 +64,19 @@ for q, course, courses, covered in [
 r = eng.retrieve("What is SEO?", None, None, T7)
 check("SEO across Term 7 finds the finance lecture", "SEOs" in r[1], r[1])
 
+for q, want in [("Give me Swot analysis", "Explain Swot analysis"), ("can you tell me about beta", "Explain beta"),
+                ("give me an example of that", None), ("tell me why it matters", None), ("What is beta?", None)]:
+    check(f"plain question: {q}", eng.plain_question(q) == (want or q), eng.plain_question(q))
+check("its own 'not found' replies are hidden from it",
+      eng._history_text([{"question": "q", "answer": eng.NOT_FOUND}]) == "")
+
+# 2c. "Give me SWOT analysis" said "not found" on 26 Dec, after an earlier "not found"
+s4 = eng.Session()
+s4.history = [{"question": "What is WACC?", "answer": eng.NOT_FOUND, "standalone": "What is WACC?", "lecture_id": None}]
+for q in ("Give me Swot analysis", "Give me PESTEL analysis"):
+    words = "".join(v for k, v in eng.answer_events(s4, q, T4) if k == "token")
+    check(f"answers: {q}", words and not eng.is_not_covered(words), words[:60])
+
 # 3. The chat that went wrong on 26 Dec
 CF = "Corporate Finance"
 s = eng.Session(course=CF)
