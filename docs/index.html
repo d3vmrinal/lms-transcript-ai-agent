@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- DEMO FILE. The page of the always-on demo (it must be called index.html for GitHub Pages).
+     It plays back answers recorded from the real tutor by demo_record.py. The real app is app.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS AI Tutor: demo</title>
+<meta name="description" content="A demo of a local RAG tutor over 1,098 lectures: real recorded answers, with a look at how each one was found.">
+<meta property="og:title" content="LMS AI Tutor: demo">
+<meta property="og:description" content="Real recorded answers from a local RAG tutor, with a look at how each one was found.">
+<link rel="stylesheet" href="demo_style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="demo_app.js"></script>
+</head>
+<body>
+<button id="open-side" type="button" aria-controls="side" aria-expanded="false">» Tap here to select courses</button>
+<aside id="side">
+  <h2>LMS AI Tutor</h2>
+  <div class="views"><a href="index.html" aria-current="page">Ask (RAG)</a><a href="demo_okf.html">Concepts (OKF)</a></div>
+  <div class="card">
+    <label for="course">Course</label>
+    <select id="course"></select>
+    <p id="term"></p>
+  </div>
+  <button id="new-chat" type="button">+ New chat</button>
+  <h3>The full version</h3>
+  <ul>
+    <li><b>1,098</b> lectures, <b>17</b> courses</li>
+    <li><b>Qwen 2.5 (3B)</b> on one laptop, no paid AI APIs</li>
+    <li>Queue, chat memory, copy guard, rate limits and a kill switch</li>
+  </ul>
+  <nav>
+    <a href="https://github.com/d3vmrinal/lms-transcript-ai-agent" target="_blank" rel="noopener">Code on GitHub</a>
+    <a id="video" target="_blank" rel="noopener" hidden>Watch the video</a>
+  </nav>
+</aside>
+<main>
+  <p id="note"><b>Recorded demo.</b> These are real answers from my tutor, played back faster. The real one runs on my laptop and takes longer to think.</p>
+  <div id="chat" aria-live="polite"></div>
+</main>
+<form id="ask" autocomplete="off">
+  <div>
+    <input id="q" maxlength="300" aria-label="Ask a question" placeholder="Ask about this course...">
+    <button type="submit" aria-label="Send">↑</button>
+  </div>
+  <p>Answers can be wrong, so check the lecture. Student project, not an official IIM Bangalore tool.</p>
+</form>
+</body>
+</html>

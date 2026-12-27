@@ -1,0 +1,888 @@
+{
+ "concepts": 118,
+ "links": 280,
+ "courses": {
+  "corporate-finance": {
+   "title": "Corporate Finance",
+   "about": "Term 7, 8 modules",
+   "modules": {
+    "module-1": "Module 1: Overview",
+    "module-2": "Module 2: Time Value of Money",
+    "module-3": "Module 3: Bonds and Stocks",
+    "module-4": "Module 4: Capital Budgeting",
+    "module-5": "Module 5: Risk and Return",
+    "module-6": "Module 6: Corporate Payout Decisions",
+    "module-7": "Module 7: Corporate Financing Decisions",
+    "module-8": "Module 8: Mergers and Acquisitions"
+   },
+   "notes": {
+    "agency-costs": {
+     "title": "Agency costs",
+     "module": "module-1",
+     "lecture": "1.6",
+     "lecture_words": 526,
+     "text": "Losses that arise when managers (agents) act for themselves and not for shareholders (principals), plus the cost of watching them. Boards, incentives and takeovers help. Too much [Agency cost of idle cash](idle-cash) makes it worse."
+    },
+    "business-forms": {
+     "title": "Forms of business",
+     "module": "module-1",
+     "lecture": "1.2",
+     "lecture_words": 527,
+     "text": "Sole proprietorships and partnerships are simple but owners usually carry unlimited liability. A company is a separate legal person, so shareholders can lose only what they put in, but ownership and control split, which creates [Agency costs](agency-costs)."
+    },
+    "opportunity-cost-of-capital": {
+     "title": "Opportunity cost of capital",
+     "module": "module-1",
+     "lecture": "1.5",
+     "lecture_words": 548,
+     "text": "The return investors could earn elsewhere at the same risk. A project must beat it. It is the discount rate in [Net present value (NPV)](npv) and the hurdle that [Internal rate of return (IRR)](irr) is compared with. For a typical project of the firm it is the [Weighted average cost of capital (WACC)](wacc)."
+    },
+    "risk-return-principle": {
+     "title": "Risk and return",
+     "module": "module-1",
+     "lecture": "1.1",
+     "lecture_words": 594,
+     "text": "Investors want a higher expected return for taking more risk. How much more depends on the type of risk, which [Beta](beta) and [Capital asset pricing model (CAPM)](capm) measure."
+    },
+    "shareholder-wealth": {
+     "title": "Shareholder wealth maximisation",
+     "module": "module-1",
+     "lecture": "1.4",
+     "lecture_words": 477,
+     "text": "The financial goal of a firm: raise the value of its shares. It beats \"maximise profit\" because it counts timing and risk. In practice it means taking projects with positive [Net present value (NPV)](npv)."
+    },
+    "time-value-principle": {
+     "title": "Time value of money",
+     "module": "module-1",
+     "lecture": "1.1",
+     "lecture_words": 594,
+     "text": "A rupee today is worth more than a rupee later, because today's rupee can be invested. It is the base for [Present value and future value](present-value) and everything after it."
+    },
+    "annuities-perpetuities": {
+     "title": "Annuities and perpetuities",
+     "module": "module-2",
+     "lecture": "2.4",
+     "lecture_words": 957,
+     "text": "An annuity pays the same amount for a fixed number of periods; a perpetuity pays forever. A perpetuity is worth C / r. If it grows at g, it is worth C / (r - g), as long as r is above g. The [Dividend discount model](dividend-discount) model uses this."
+    },
+    "apr-ear": {
+     "title": "APR and EAR",
+     "module": "module-2",
+     "lecture": "2.5",
+     "lecture_words": 797,
+     "text": "APR is the quoted yearly rate without compounding inside the year. EAR includes it: EAR = (1 + APR/m)^m - 1. With compounding more than once a year, EAR is higher. It is [discounting](present-value) done at the right frequency."
+    },
+    "present-value": {
+     "title": "Present value and future value",
+     "module": "module-2",
+     "lecture": "2.2",
+     "lecture_words": 746,
+     "text": "FV = PV x (1 + r)^t, and PV = FV / (1 + r)^t. Discounting brings amounts from different years to the same date, so they can be added up in an [Net present value (NPV)](npv)."
+    },
+    "bond-valuation": {
+     "title": "Bond valuation",
+     "module": "module-3",
+     "lecture": "3.3",
+     "lecture_words": 778,
+     "text": "A bond's price is the [Present value and future value](present-value) of its coupons and face value. When market yields rise, the price falls. Longer bonds and lower coupons react more."
+    },
+    "comparables": {
+     "title": "Valuation by comparables",
+     "module": "module-3",
+     "lecture": "3.6",
+     "lecture_words": 718,
+     "text": "Value a firm using multiples such as P/E from similar firms. It is quick, but only as good as the match, and it copies any mispricing in the market. The alternative is the [Dividend discount model](dividend-discount) model."
+    },
+    "dividend-discount": {
+     "title": "Dividend discount model",
+     "module": "module-3",
+     "lecture": "3.6",
+     "lecture_words": 718,
+     "text": "A share is worth the present value of its future dividends. With steady growth: P0 = D1 / (r - g). It is a growing [perpetuity](annuities-perpetuities). Compare it with [Valuation by comparables](comparables)."
+    },
+    "nominal-real": {
+     "title": "Nominal and real rates",
+     "module": "module-3",
+     "lecture": "3.4",
+     "lecture_words": 579,
+     "text": "(1 + nominal) = (1 + real) x (1 + inflation). Discount nominal cash flows at a nominal rate and real cash flows at a real rate. Mixing them gives a wrong [Net present value (NPV)](npv)."
+    },
+    "order-types": {
+     "title": "Market and limit orders",
+     "module": "module-3",
+     "lecture": "3.5",
+     "lecture_words": 597,
+     "text": "A market order trades now at the best price available. A limit order sets the worst price you accept and may not trade. The gap between best buy and sell prices is the bid-ask spread. A [Private placement](private-placement) skips the market altogether."
+    },
+    "yield-to-maturity": {
+     "title": "Yield to maturity (YTM)",
+     "module": "module-3",
+     "lecture": "3.3",
+     "lecture_words": 778,
+     "text": "The single rate that makes the present value of a bond's payments equal its price. Above the coupon rate, the bond sells at a discount; below it, at a premium. It is the [Internal rate of return (IRR)](irr) of buying the bond at today's price. See [Bond valuation](bond-valuation)."
+    },
+    "incremental-cash-flows": {
+     "title": "Incremental cash flows",
+     "module": "module-4",
+     "lecture": "4.5",
+     "lecture_words": 866,
+     "text": "Count only what changes if you take the project: include opportunity costs, side effects, tax and working capital; leave out sunk costs and interest. These are the inputs to [Net present value (NPV)](npv)."
+    },
+    "irr-pitfalls": {
+     "title": "Pitfalls of IRR",
+     "module": "module-4",
+     "lecture": "4.4",
+     "lecture_words": 976,
+     "text": "[Internal rate of return (IRR)](irr) can mislead when cash flows change sign more than once (several IRRs or none), when the project is really borrowing, or when you must choose one of two projects of different size or timing. Use [Net present value (NPV)](npv) or the incremental IRR there."
+    },
+    "irr": {
+     "title": "Internal rate of return (IRR)",
+     "module": "module-4",
+     "lecture": "4.4",
+     "lecture_words": 976,
+     "text": "The discount rate that makes [Net present value (NPV)](npv) zero. For a normal project, accept if IRR is above the [Opportunity cost of capital](opportunity-cost-of-capital). See [Pitfalls of IRR](irr-pitfalls) for when it misleads."
+    },
+    "npv": {
+     "title": "Net present value (NPV)",
+     "module": "module-4",
+     "lecture": "4.2",
+     "lecture_words": 524,
+     "text": "The present value of a project's cash flows minus its cost. Accept it if NPV is positive. It counts time and risk through the [Opportunity cost of capital](opportunity-cost-of-capital), and tells you how much value is added."
+    },
+    "payback": {
+     "title": "Payback and discounted payback",
+     "module": "module-4",
+     "lecture": "4.3",
+     "lecture_words": 1046,
+     "text": "How long until a project returns its cost. The discounted version uses [present values](present-value). Both ignore cash flows after the cut-off, so they are a check on liquidity and not a replacement for [Net present value (NPV)](npv)."
+    },
+    "beta": {
+     "title": "Beta",
+     "module": "module-5",
+     "lecture": "5.4",
+     "lecture_words": 1417,
+     "text": "How much a share tends to move with the market: Cov(Ri, Rm) / Var(Rm). Beta of 1 moves with the market, above 1 swings more. It feeds the [Capital asset pricing model (CAPM)](capm)."
+    },
+    "capm": {
+     "title": "Capital asset pricing model (CAPM)",
+     "module": "module-5",
+     "lecture": "5.4",
+     "lecture_words": 1417,
+     "text": "Expected return = risk-free rate + [Beta](beta) x (market return - risk-free rate). It gives the [Cost of equity and cost of debt](cost-of-equity)."
+    },
+    "cost-of-equity": {
+     "title": "Cost of equity and cost of debt",
+     "module": "module-5",
+     "lecture": "5.5",
+     "lecture_words": 718,
+     "text": "Cost of equity is the return shareholders expect, often from [Capital asset pricing model (CAPM)](capm). Cost of debt is the return lenders expect, close to the [Yield to maturity (YTM)](yield-to-maturity) on the firm's bonds. Debt costs less because lenders are paid first. Both go into the [Weighted average cost of capital (WACC)](wacc)."
+    },
+    "diversification": {
+     "title": "Diversification",
+     "module": "module-5",
+     "lecture": "5.3",
+     "lecture_words": 682,
+     "text": "Holding many different assets cancels out specific risk, which hits one firm or industry. Market risk hits everyone and stays. So only market risk earns a reward, measured by [Beta](beta)."
+    },
+    "portfolio-risk": {
+     "title": "Portfolio risk",
+     "module": "module-5",
+     "lecture": "5.2",
+     "lecture_words": 780,
+     "text": "A portfolio's return is the weighted average of its parts, but its risk is usually less than the average, because the parts do not move together perfectly. That is [Diversification](diversification)."
+    },
+    "wacc": {
+     "title": "Weighted average cost of capital (WACC)",
+     "module": "module-5",
+     "lecture": "5.6",
+     "lecture_words": 646,
+     "text": "The average return the firm must give all its investors: E/V x [cost of equity](cost-of-equity) + D/V x cost of debt, using market values. If interest saves tax, multiply the cost of debt by (1 - tax rate). It is the right hurdle only for projects as risky as the firm. Market risk affects it through the cost of equity."
+    },
+    "idle-cash": {
+     "title": "Agency cost of idle cash",
+     "module": "module-6",
+     "lecture": "6.4",
+     "lecture_words": 627,
+     "text": "Cash with no good project tempts managers to waste it. Paying it out removes the temptation. A form of [Agency costs](agency-costs), most common in mature firms."
+    },
+    "payout-irrelevance": {
+     "title": "Payout irrelevance",
+     "module": "module-6",
+     "lecture": "6.4",
+     "lecture_words": 627,
+     "text": "In a perfect market, payout policy does not change a firm's value: investors can sell a few shares to make their own dividend. Real-world taxes, signals and [agency problems](idle-cash) are why it matters in practice."
+    },
+    "payout-signals": {
+     "title": "What payouts signal",
+     "module": "module-6",
+     "lecture": "6.3",
+     "lecture_words": 309,
+     "text": "Managers dislike cutting dividends, so a rise suggests they expect steady earnings. A buyback can suggest they think the share is cheap. It matters because managers know more than investors."
+    },
+    "payout-types": {
+     "title": "Dividends and buybacks",
+     "module": "module-6",
+     "lecture": "6.2",
+     "lecture_words": 486,
+     "text": "Firms return cash as dividends or by buying back shares. Stock dividends and splits only cut the same firm into more pieces and pay nothing. The choice can carry a message: [What payouts signal](payout-signals)."
+    },
+    "debt-financing": {
+     "title": "Debt financing",
+     "module": "module-7",
+     "lecture": "7.6",
+     "lecture_words": 774,
+     "text": "Raising money by borrowing through loans or bonds. Lenders are paid before shareholders, so debt usually costs less than equity in the [Weighted average cost of capital (WACC)](wacc), but too much of it raises the risk of distress."
+    },
+    "ipo-underpricing": {
+     "title": "IPO underpricing",
+     "module": "module-7",
+     "lecture": "7.2",
+     "lecture_words": 1055,
+     "text": "Many [IPOs](ipo) jump on day one. One reason is the winner's curse: uninformed investors get few shares in good issues and many in bad ones, so prices must be low enough to keep them coming."
+    },
+    "ipo": {
+     "title": "Initial public offering (IPO)",
+     "module": "module-7",
+     "lecture": "7.2",
+     "lecture_words": 1055,
+     "text": "The first sale of a company's shares to the public, through a fixed price or book building. New shares are often [priced below](ipo-underpricing) their first-day value."
+    },
+    "private-placement": {
+     "title": "Private placement",
+     "module": "module-7",
+     "lecture": "7.5",
+     "lecture_words": 341,
+     "text": "Selling shares or debt directly to a few selected investors. It is faster and needs less disclosure than a public issue. Venture capital is the early-stage version. The public route is an [Initial public offering (IPO)](ipo)."
+    },
+    "rights-issue": {
+     "title": "Rights offering",
+     "module": "module-7",
+     "lecture": "7.4",
+     "lecture_words": 1043,
+     "text": "Existing shareholders may buy new shares below the market price in proportion to what they hold. The share price drops afterwards, but those who take part or sell their rights do not lose value. It is one way to raise more equity after an [Initial public offering (IPO)](ipo)."
+    },
+    "bad-merger-motives": {
+     "title": "Doubtful merger motives",
+     "module": "module-8",
+     "lecture": "8.3",
+     "lecture_words": 888,
+     "text": "Overconfident managers, empire building ([an agency problem](agency-costs)), and growth in earnings per share that adds no value. [Diversification](diversification) is also weak, because shareholders can do it themselves for less."
+    },
+    "merger-types": {
+     "title": "Types of mergers",
+     "module": "module-8",
+     "lecture": "8.2",
+     "lecture_words": 793,
+     "text": "Horizontal joins rivals, vertical joins stages of one supply chain, and conglomerate joins unrelated businesses. The case for each rests on [Synergy](synergy)."
+    },
+    "synergy": {
+     "title": "Synergy",
+     "module": "module-8",
+     "lecture": "8.3",
+     "lecture_words": 888,
+     "text": "The extra value from combining two firms: V(AB) - (V(A) + V(B)). It comes from more revenue, lower cost, lower tax or lower capital needs. A deal helps the buyer only if synergy is more than the premium paid."
+    }
+   }
+  },
+  "macroeconomics": {
+   "title": "Principles of Macroeconomics",
+   "about": "Term 5, 4 modules",
+   "modules": {
+    "module-1": "Module 1: Fundamentals of Macroeconomics",
+    "module-2": "Module 2: Money, Policy and Aggregate Demand",
+    "module-3": "Module 3: Open Economy Macroeconomics",
+    "module-4": "Module 4: Fiscal Policy and Development Dynamics"
+   },
+   "notes": {
+    "business-cycle": {
+     "title": "Trend, shocks and frictions",
+     "module": "module-1",
+     "lecture": "1.4",
+     "lecture_words": 2639,
+     "text": "An economy has a smooth long-term trend and short-term ups and downs around it. Shocks hit demand or supply, and frictions such as slow-moving prices delay the return to trend. The distance from trend is the [Output gap](output-gap)."
+    },
+    "circular-flow": {
+     "title": "Circular flow",
+     "module": "module-1",
+     "lecture": "1.5",
+     "lecture_words": 2591,
+     "text": "Money moves in a loop: firms pay households for work, and households pay firms for goods. One side's spending is the other side's income, which is why the ways of measuring [Gross domestic product (GDP)](gdp) agree."
+    },
+    "gdp-identity": {
+     "title": "GDP identity",
+     "module": "module-1",
+     "lecture": "1.6",
+     "lecture_words": 1602,
+     "text": "Y = C + I + G + NX. Output equals consumption, investment, government spending and net exports. Rearranged, it shows that investment is paid for by private, public and foreign saving. NX matters in an [Open economy](open-economy)."
+    },
+    "gdp": {
+     "title": "Gross domestic product (GDP)",
+     "module": "module-1",
+     "lecture": "1.6",
+     "lecture_words": 1602,
+     "text": "The value of all final goods and services made in a country in a period. It can be counted by production, income or spending, and all three give the same total. The spending method leads to the [GDP identity](gdp-identity)."
+    },
+    "macro-vs-micro": {
+     "title": "Macro and micro variables",
+     "module": "module-1",
+     "lecture": "1.2",
+     "lecture_words": 1938,
+     "text": "Micro looks at single choices by people and firms. Macro adds those choices up across a country and over time, giving totals such as [Gross domestic product (GDP)](gdp) and [Inflation](inflation)."
+    },
+    "real-vs-nominal": {
+     "title": "Nominal and real values",
+     "module": "module-1",
+     "lecture": "1.3",
+     "lecture_words": 3079,
+     "text": "Nominal values use the prices of the same year. Real values use constant prices, so they show changes in quantity and not just in price. The gap between the two is [Inflation](inflation)."
+    },
+    "aggregate-demand": {
+     "title": "Aggregate demand",
+     "module": "module-2",
+     "lecture": "2.5",
+     "lecture_words": 542,
+     "text": "Total spending in the economy: C + I + G in a closed economy. Higher interest rates make borrowing dearer and reduce investment and consumption, so demand falls. Built on the [GDP identity](gdp-identity)."
+    },
+    "bond-yields": {
+     "title": "Bond prices and yields",
+     "module": "module-2",
+     "lecture": "2.3",
+     "lecture_words": 1398,
+     "text": "A bond pays fixed amounts, so if you pay less for it your return is higher. Price and yield always move in opposite directions. Yields rise with credit risk and usually with longer maturity (the term premium). The [Repo rate](repo-rate) anchors the short end."
+    },
+    "fiat-money": {
+     "title": "Fiat money",
+     "module": "module-2",
+     "lecture": "2.1",
+     "lecture_words": 1221,
+     "text": "Money with no gold or goods behind it. It works because people trust the issuer and the state accepts it. Notes are a promise by the central bank. Banks then add to it through [Money creation and the money multiplier](money-creation)."
+    },
+    "inflation-targeting": {
+     "title": "Flexible inflation targeting",
+     "module": "module-2",
+     "lecture": "2.4",
+     "lecture_words": 706,
+     "text": "The central bank aims for a stated inflation rate over time, but also cares about output, so it does not react to every small change. It faces a trade-off between [Inflation](inflation) and the [Output gap](output-gap)."
+    },
+    "inflation": {
+     "title": "Inflation",
+     "module": "module-2",
+     "lecture": "2.4",
+     "lecture_words": 706,
+     "text": "A general rise in prices, measured with a basket of goods such as the consumer price index (CPI). It can come from strong demand, from costly supply, or from people simply expecting it. Policy responds through [Flexible inflation targeting](inflation-targeting)."
+    },
+    "monetary-transmission": {
+     "title": "Monetary policy transmission",
+     "module": "module-2",
+     "lecture": "2.6",
+     "lecture_words": 2516,
+     "text": "How a change in the [Repo rate](repo-rate) reaches the economy: through borrowing costs, bank lending, asset prices, expectations and the exchange rate. When rates are near zero, central banks may use quantitative easing. The end point is [Aggregate demand](aggregate-demand)."
+    },
+    "money-creation": {
+     "title": "Money creation and the money multiplier",
+     "module": "module-2",
+     "lecture": "2.2",
+     "lecture_words": 1254,
+     "text": "Banks keep a fraction of each deposit as reserves and lend the rest, which comes back to banks as new deposits. So a base of central-bank money supports a larger money supply. The simple multiplier is 1 divided by the reserve ratio."
+    },
+    "output-gap": {
+     "title": "Output gap",
+     "module": "module-2",
+     "lecture": "2.4",
+     "lecture_words": 706,
+     "text": "Actual output minus what the economy can produce sustainably. A negative gap means spare capacity and weak price pressure. A positive gap tends to push up [Inflation](inflation)."
+    },
+    "real-interest-rate": {
+     "title": "Real interest rate",
+     "module": "module-2",
+     "lecture": "2.7",
+     "lecture_words": 3326,
+     "text": "Roughly the nominal rate minus expected [Inflation](inflation). It is the real cost of borrowing, so it drives decisions to invest and save."
+    },
+    "repo-rate": {
+     "title": "Repo rate",
+     "module": "module-2",
+     "lecture": "2.3",
+     "lecture_words": 1398,
+     "text": "The rate at which India's central bank, the RBI, lends to banks for a short time against government bonds. It is the main tool of [monetary policy](monetary-transmission) and pulls other interest rates with it."
+    },
+    "currency-crisis": {
+     "title": "Currency crises and contagion",
+     "module": "module-3",
+     "lecture": "3.13",
+     "lecture_words": 4560,
+     "text": "Foreign money can leave quickly when confidence drops. The currency falls, foreign debt becomes harder to repay, and fear spreads to other countries. East Asia and Mexico's \"tequila\" crisis are examples. [Currency intervention and sterilisation](fx-intervention) is one defence."
+    },
+    "exchange-rate-regimes": {
+     "title": "Exchange rate regimes",
+     "module": "module-3",
+     "lecture": "3.1",
+     "lecture_words": 2806,
+     "text": "A fixed rate is held by the central bank. A floating rate is set by the market. A managed float sits between: mostly market-set, with some intervention. The choice is limited by the [Impossible trinity](impossible-trinity)."
+    },
+    "exchange-rate": {
+     "title": "Nominal and real exchange rate",
+     "module": "module-3",
+     "lecture": "3.4",
+     "lecture_words": 7281,
+     "text": "The nominal rate is the price of one currency in another, such as rupees per dollar. The real rate adjusts it for prices in both countries, so it shows how expensive one country's goods are compared with the other's. How it is set depends on the [regime](exchange-rate-regimes)."
+    },
+    "fx-intervention": {
+     "title": "Currency intervention and sterilisation",
+     "module": "module-3",
+     "lecture": "3.11",
+     "lecture_words": 2430,
+     "text": "To stop the rupee rising too fast, the RBI buys dollars, which puts rupees into the banking system. It can then soak them up by selling bonds. This builds reserves that help in a [Currency crises and contagion](currency-crisis)."
+    },
+    "impossible-trinity": {
+     "title": "Impossible trinity",
+     "module": "module-3",
+     "lecture": "3.7",
+     "lecture_words": 2281,
+     "text": "A country cannot have all three at once: a fixed [exchange rate](exchange-rate-regimes), free movement of capital, and its own monetary policy. It must give up at least part of one. It follows from [Interest rate parity](interest-rate-parity)."
+    },
+    "interest-rate-parity": {
+     "title": "Interest rate parity",
+     "module": "module-3",
+     "lecture": "3.3",
+     "lecture_words": 2392,
+     "text": "If money can move freely, bonds in two currencies should give about the same expected return. So a country with higher interest rates should expect its currency to weaken by about the difference. It leads to the [Impossible trinity](impossible-trinity)."
+    },
+    "open-economy": {
+     "title": "Open economy",
+     "module": "module-3",
+     "lecture": "3.5",
+     "lecture_words": 871,
+     "text": "A country that trades goods and assets with the world. Net exports enter the [GDP identity](gdp-identity), and foreign money can fund investment."
+    },
+    "countercyclical-policy": {
+     "title": "Countercyclical policy",
+     "module": "module-4",
+     "lecture": "4.9",
+     "lecture_words": 660,
+     "text": "Spend more in a slowdown and hold back in a boom, to smooth the [Trend, shocks and frictions](business-cycle). It needs room in the [budget](fiscal-deficit) built up in good years."
+    },
+    "diminishing-returns": {
+     "title": "Diminishing returns to capital",
+     "module": "module-4",
+     "lecture": "4.12",
+     "lecture_words": 1222,
+     "text": "Each extra machine adds less output than the one before if nothing else changes. So piling up capital alone cannot keep growth going. [Technology as the growth engine](technology-growth) can."
+    },
+    "fiscal-deficit": {
+     "title": "Fiscal deficit and debt",
+     "module": "module-4",
+     "lecture": "4.3",
+     "lecture_words": 2104,
+     "text": "The deficit is what the government spends beyond its income in a year. Debt is the total built up over time. Debt is easier to carry when the economy grows faster than the interest rate on it."
+    },
+    "fiscal-policy": {
+     "title": "Fiscal policy",
+     "module": "module-4",
+     "lecture": "4.1",
+     "lecture_words": 560,
+     "text": "The government's choices on spending and tax. It affects [Aggregate demand](aggregate-demand) directly through G and indirectly through people's income. Unlike monetary policy, it is decided politically."
+    },
+    "multiplier-crowding-out": {
+     "title": "Multiplier and crowding out",
+     "module": "module-4",
+     "lecture": "4.4",
+     "lecture_words": 1418,
+     "text": "One rupee of government spending becomes someone's income and is partly spent again, so output can rise by more than a rupee. But if borrowing pushes up interest rates, private investment falls. That is crowding out. Both effects follow a change in [Fiscal policy](fiscal-policy)."
+    },
+    "technology-growth": {
+     "title": "Technology as the growth engine",
+     "module": "module-4",
+     "lecture": "4.13",
+     "lecture_words": 1078,
+     "text": "Ideas are non-rival: many people can use one at the same time without using it up. That is why better technology can raise output for a long time, escaping [Diminishing returns to capital](diminishing-returns)."
+    }
+   }
+  },
+  "society": {
+   "title": "Exploring Society & Social Structure",
+   "about": "Term 4, 4 modules",
+   "modules": {
+    "module-1": "Module 1: Introduction and Precursors: Human in Society",
+    "module-2": "Module 2: In Search of a Universal Theory",
+    "module-3": "Module 3: In Search of a Universal Theory: Contemporary",
+    "module-4": "Module 4: Reproduction of Power in Society"
+   },
+   "notes": {
+    "division-of-labour": {
+     "title": "Division of labour (Smith)",
+     "module": "module-1",
+     "lecture": "1.20",
+     "lecture_words": 2133,
+     "text": "Adam Smith's pin factory: when each worker does one small step, output rises sharply because skill grows and no time is lost switching tasks. [Durkheim](solidarity) later asks what this does to social bonds, and [Marx](alienation) what it does to the worker."
+    },
+    "marriage-as-social": {
+     "title": "Marriage as a social institution",
+     "module": "module-1",
+     "lecture": "1.8",
+     "lecture_words": 1101,
+     "text": "Stephanie Coontz shows that marrying for love is a recent idea. For most of history marriage was about property, alliances and labour. It is a good test of the [Sociological imagination](sociological-imagination): something that feels personal is shaped by its time."
+    },
+    "social-contract": {
+     "title": "Social contract (Rousseau)",
+     "module": "module-1",
+     "lecture": "1.17",
+     "lecture_words": 1272,
+     "text": "Rousseau believes people are naturally free and good. They stay free by agreeing together to follow the general will, so authority comes from the people and not from one ruler. Compare the [The sovereign (Hobbes)](sovereign) of Hobbes."
+    },
+    "sociological-imagination": {
+     "title": "Sociological imagination",
+     "module": "module-1",
+     "lecture": "1.1",
+     "lecture_words": 468,
+     "text": "C. Wright Mills's idea that you understand your own life better by seeing how it connects to history and society. It links private life (biography) with the wider world (history), and its main tool is telling [personal troubles from public issues](troubles-and-issues)."
+    },
+    "sovereign": {
+     "title": "The sovereign (Hobbes)",
+     "module": "module-1",
+     "lecture": "1.14",
+     "lecture_words": 1501,
+     "text": "To escape the [State of nature (Hobbes)](state-of-nature), people agree with each other to hand power to one ruler who keeps the peace. The ruler is not a party to that agreement, so Hobbes says the people cannot later remove him."
+    },
+    "state-of-nature": {
+     "title": "State of nature (Hobbes)",
+     "module": "module-1",
+     "lecture": "1.12",
+     "lecture_words": 1439,
+     "text": "Hobbes imagines life with no government. People are roughly equal and want the same scarce things, so everyone is a possible threat and life becomes a war of all against all. His way out is a [The sovereign (Hobbes)](sovereign). [Rousseau](social-contract) starts from the opposite view of human nature."
+    },
+    "troubles-and-issues": {
+     "title": "Personal troubles and public issues",
+     "module": "module-1",
+     "lecture": "1.7",
+     "lecture_words": 1470,
+     "text": "A trouble affects one person and their circle. An issue affects many people and comes from how society is organised. One person out of work is a trouble; mass unemployment is an issue. Treating issues as troubles pushes people towards personal fixes only. Part of the [Sociological imagination](sociological-imagination)."
+    },
+    "aims-of-communism": {
+     "title": "Aims of communism",
+     "module": "module-2",
+     "lecture": "2.4",
+     "lecture_words": 1791,
+     "text": "To end private ownership of the means of production, not personal belongings. Marx sees capital as the stored-up labour of many people, so it should not belong to a few. It is the outcome he expects from the [Why Marx expects capitalism to fall](fall-of-capitalism)."
+    },
+    "alienation": {
+     "title": "Alienation",
+     "module": "module-2",
+     "lecture": "2.1",
+     "lecture_words": 2122,
+     "text": "Marx argues that under capitalism workers are cut off from what they make, from the work itself, from their human nature and from each other. The product belongs to someone else and stands over them as a power. It follows from the [relation between owners and workers](class-struggle)."
+    },
+    "class-struggle": {
+     "title": "Class struggle",
+     "module": "module-2",
+     "lecture": "2.2",
+     "lecture_words": 2234,
+     "text": "For Marx, society is shaped by conflict between classes. Under capitalism it is between the bourgeoisie, who own the means of production, and the proletariat, who sell their labour. It is the engine of [Historical materialism](historical-materialism)."
+    },
+    "fall-of-capitalism": {
+     "title": "Why Marx expects capitalism to fall",
+     "module": "module-2",
+     "lecture": "2.3",
+     "lecture_words": 1531,
+     "text": "Two forces work from the inside: repeated economic crises, and the growth of a working class that shares the same interests. In Marx's words, the bourgeoisie produces its own grave-diggers. Builds on [Class struggle](class-struggle)."
+    },
+    "historical-materialism": {
+     "title": "Historical materialism",
+     "module": "module-2",
+     "lecture": "2.2",
+     "lecture_words": 2234,
+     "text": "Marx's view that history moves because of material conditions: how a society produces and who owns the means to do it. Change in production drives the move from slavery to feudalism to capitalism, through [Class struggle](class-struggle)."
+    },
+    "iron-cage": {
+     "title": "The iron cage",
+     "module": "module-2",
+     "lecture": "2.8",
+     "lecture_words": 1151,
+     "text": "The religious ethic that helped start modern capitalism fades, but the system it built stays. People must now work this way whether they believe in it or not. The late stage of the [Spirit of capitalism (Weber)](spirit-of-capitalism)."
+    },
+    "spirit-of-capitalism": {
+     "title": "Spirit of capitalism (Weber)",
+     "module": "module-2",
+     "lecture": "2.6",
+     "lecture_words": 2514,
+     "text": "Weber says capitalism also needed an ethic: working hard, saving and earning more as a duty, not for pleasure. Benjamin Franklin's \"time is money\" is his example. It answers [Historical materialism](historical-materialism) by showing that ideas shape the economy too."
+    },
+    "anomie": {
+     "title": "Anomie",
+     "module": "module-3",
+     "lecture": "3.5",
+     "lecture_words": 1628,
+     "text": "A state where shared rules are weak or missing, so people lack guidance. Durkheim says a healthy society needs both regulation (rules) and integration (belonging). It is what happens when [Mechanical and organic solidarity](solidarity) fails."
+    },
+    "collective-consciousness": {
+     "title": "Collective consciousness",
+     "module": "module-3",
+     "lecture": "3.1",
+     "lecture_words": 1986,
+     "text": "Durkheim's term for the beliefs and feelings shared by the members of a group. When it is strong, people are alike and breaking a rule offends everyone. It holds together societies with mechanical [Mechanical and organic solidarity](solidarity)."
+    },
+    "deviance-salem": {
+     "title": "Deviance and the Salem witch trials",
+     "module": "module-3",
+     "lecture": "3.4",
+     "lecture_words": 2034,
+     "text": "Kai Erikson studies Salem to show that a community marks its boundaries by deciding who is an outsider. When old bonds were weakening, punishing \"witches\" was a way to restore them. Applies [Law and punishment](law-and-punishment)."
+    },
+    "law-and-punishment": {
+     "title": "Law and punishment",
+     "module": "module-3",
+     "lecture": "3.2",
+     "lecture_words": 1716,
+     "text": "Durkheim reads law as a sign of [Mechanical and organic solidarity](solidarity). Criminal law punishes and goes with likeness; civil law repairs and goes with interdependence. Punishment mainly reassures the rest of society about its shared values. [Salem](deviance-salem) is an example."
+    },
+    "solidarity": {
+     "title": "Mechanical and organic solidarity",
+     "module": "module-3",
+     "lecture": "3.2",
+     "lecture_words": 1716,
+     "text": "Two kinds of social glue. Mechanical solidarity comes from being alike. Organic solidarity comes from being different and needing each other, as in a specialised economy. The shift follows the [Division of labour (Smith)](division-of-labour)."
+    },
+    "baudrillard-consumption": {
+     "title": "Consumption and signs (Baudrillard)",
+     "module": "module-4",
+     "lecture": "4.4",
+     "lecture_words": 2214,
+     "text": "People buy things for what they signal as well as for their use. Baudrillard warns that the system of consumption also trains people in what to need. Links to [cultural capital](forms-of-capital) and taste."
+    },
+    "forms-of-capital": {
+     "title": "Forms of capital (Bourdieu)",
+     "module": "module-4",
+     "lecture": "4.1",
+     "lecture_words": 2308,
+     "text": "Capital is more than money. Economic capital is wealth, cultural capital is education and taste, and social capital is your network. Each can be turned into the others, slowly and at a cost, which is how advantage passes between generations."
+    },
+    "impression-management": {
+     "title": "Impression management (Goffman)",
+     "module": "module-4",
+     "lecture": "4.2",
+     "lecture_words": 2196,
+     "text": "Goffman compares social life to theatre. We play roles, control the setting and use tact to protect each other's performance. Interaction is fragile, so people work together to keep the show going. See [Social construction of reality](social-construction) for how such roles become normal."
+    },
+    "social-construction": {
+     "title": "Social construction of reality",
+     "module": "module-4",
+     "lecture": "4.3",
+     "lecture_words": 2884,
+     "text": "Berger and Luckmann explain how things people made come to feel like facts of nature. It happens in three steps: externalisation (we create habits), objectification (they look solid) and internalisation (the next generation learns them as reality)."
+    }
+   }
+  },
+  "supply-chain": {
+   "title": "Supply Chain & Logistics Management",
+   "about": "Term 6, 8 modules",
+   "modules": {
+    "module-1": "Module 1: Supply Chain Foundations, Strategic Fit and Performance Drivers",
+    "module-2": "Module 2: Demand Planning, Forecasting and S&OP",
+    "module-3": "Module 3: Inventory Planning and Managing Uncertainty",
+    "module-4": "Module 4: Sourcing, Contracting and Coordination",
+    "module-5": "Module 5: Logistics Ecosystem and Performance Design",
+    "module-6": "Module 6: Logistics Service Design and Transportation Fundamentals",
+    "module-7": "Module 7: Transportation Planning and Multimodal Trade-offs",
+    "module-8": "Module 8: Integrated Logistics and Supply Chain Decisions"
+   },
+   "notes": {
+    "performance-drivers": {
+     "title": "Supply chain drivers",
+     "module": "module-1",
+     "lecture": "1.4",
+     "lecture_words": 2132,
+     "text": "Facilities, inventory, transport, information, sourcing and pricing. Each one trades cost against responsiveness, and together they should support the [Strategic fit](strategic-fit)."
+    },
+    "push-pull": {
+     "title": "Push and pull processes",
+     "module": "module-1",
+     "lecture": "1.2",
+     "lecture_words": 1414,
+     "text": "Push work is done before the customer orders, using a [forecast](demand-forecasting). Pull work starts after the order. The point where one changes to the other decides where you hold stock."
+    },
+    "strategic-fit": {
+     "title": "Strategic fit",
+     "module": "module-1",
+     "lecture": "1.3",
+     "lecture_words": 2442,
+     "text": "The supply chain's strengths should match what customers want. Steady, predictable demand suits an efficient, low-cost chain. Uncertain demand needs a responsive one. The [Supply chain drivers](performance-drivers) are how you get there."
+    },
+    "supply-chain-surplus": {
+     "title": "Supply chain surplus",
+     "module": "module-1",
+     "lecture": "1.1",
+     "lecture_words": 2014,
+     "text": "The value the customer gets minus the total cost of serving them across the whole chain. The goal is to grow this total, not one firm's share. Working against that goal causes [coordination problems](coordination)."
+    },
+    "aggregate-planning": {
+     "title": "Aggregate planning and S&OP",
+     "module": "module-2",
+     "lecture": "2.4",
+     "lecture_words": 1152,
+     "text": "Matching supply to demand for product families over the medium term. You can change output with demand (chase), keep it steady and hold stock (level), or mix the two. S&OP gets sales, operations and finance to agree on one plan. It starts from the [demand forecast](demand-forecasting)."
+    },
+    "demand-forecasting": {
+     "title": "Demand forecasting",
+     "module": "module-2",
+     "lecture": "2.1",
+     "lecture_words": 2009,
+     "text": "Estimating future demand from patterns such as level, trend and season. A forecast is never exact, so a useful one gives both an expected value and its likely error. The error drives [Safety stock](safety-stock)."
+    },
+    "seasonality": {
+     "title": "Trend and seasonality",
+     "module": "module-2",
+     "lecture": "2.3",
+     "lecture_words": 2469,
+     "text": "A seasonal index shows how far a period sits above or below average. Divide demand by it to remove the season, forecast the trend, then multiply back. In the additive version you subtract and add instead. Extends [Demand forecasting](demand-forecasting)."
+    },
+    "smoothing-methods": {
+     "title": "Moving average and exponential smoothing",
+     "module": "module-2",
+     "lecture": "2.2",
+     "lecture_words": 2149,
+     "text": "A moving average uses the mean of the last few periods. Exponential smoothing adds part of the last error to the last forecast: F(t) = F(t-1) + a x (A(t-1) - F(t-1)). A higher a reacts faster but is noisier. Neither handles a season by itself, so see [Trend and seasonality](seasonality)."
+    },
+    "eoq": {
+     "title": "Economic order quantity (EOQ)",
+     "module": "module-3",
+     "lecture": "3.1",
+     "lecture_words": 3958,
+     "text": "The order size that makes ordering plus holding cost lowest: the square root of 2DS/H, where D is yearly demand, S is cost per order and H is yearly holding cost per unit. It sets the cycle stock."
+    },
+    "inventory-review": {
+     "title": "Continuous and periodic review",
+     "module": "module-3",
+     "lecture": "3.3",
+     "lecture_words": 3377,
+     "text": "Continuous review orders a fixed amount when stock hits a reorder point. Periodic review checks at fixed times and orders up to a target. Periodic needs more [Safety stock](safety-stock) because it must cover the gap between checks as well."
+    },
+    "newsvendor": {
+     "title": "Newsvendor model",
+     "module": "module-3",
+     "lecture": "3.2",
+     "lecture_words": 3717,
+     "text": "How much to order when you get one chance and leftovers lose value. Order up to the point where the chance of meeting demand equals Cu / (Cu + Co), with Cu the cost of being one short and Co the cost of one left over. For items you can reorder, use [Economic order quantity (EOQ)](eoq) and [Safety stock](safety-stock)."
+    },
+    "safety-stock": {
+     "title": "Safety stock",
+     "module": "module-3",
+     "lecture": "3.1",
+     "lecture_words": 3958,
+     "text": "Extra stock that protects against uncertain demand or delivery time. With steady lead time it is z x the standard deviation of demand in that period. Better [forecasts](demand-forecasting) or shorter lead times reduce it."
+    },
+    "auctions": {
+     "title": "Procurement auctions and the winner's curse",
+     "module": "module-4",
+     "lecture": "4.1",
+     "lecture_words": 3534,
+     "text": "Buyers can use sealed bids, open bids or a Dutch auction. The winner's curse is that the winning bidder is often the one who misjudged the cost the most, and so ends up losing. The result still needs good [Supply contracts](supply-contracts)."
+    },
+    "bullwhip": {
+     "title": "Bullwhip effect",
+     "module": "module-4",
+     "lecture": "4.3",
+     "lecture_words": 1772,
+     "text": "Small changes in customer demand become bigger swings in orders as you move up the chain. Causes include forecasting from orders, big batches, promotions and rationing. Sharing real sales data reduces it. A symptom of poor [Supply chain coordination](coordination)."
+    },
+    "coordination": {
+     "title": "Supply chain coordination",
+     "module": "module-4",
+     "lecture": "4.3",
+     "lecture_words": 1772,
+     "text": "All stages acting for the total [Supply chain surplus](supply-chain-surplus). It breaks when each one chases its own target, such as being paid for shipments and not for final sales. CPFR (planning and forecasting together) is one fix for the [Bullwhip effect](bullwhip)."
+    },
+    "make-or-buy": {
+     "title": "Make or buy",
+     "module": "module-4",
+     "lecture": "4.1",
+     "lecture_words": 3534,
+     "text": "Do it yourself or use a supplier? Compare total cost, not just price, along with risk and control. If you buy, you need [Supply contracts](supply-contracts) that line up incentives."
+    },
+    "supply-contracts": {
+     "title": "Supply contracts",
+     "module": "module-4",
+     "lecture": "4.2",
+     "lecture_words": 1996,
+     "text": "Contract terms share risk between buyer and supplier. A two-part tariff, for example, uses a fixed fee plus a price per unit. Good terms push both sides towards the total [Supply chain surplus](supply-chain-surplus)."
+    },
+    "integrated-supply-chain": {
+     "title": "Integrated supply chain view",
+     "module": "module-5",
+     "lecture": "5.1",
+     "lecture_words": 1922,
+     "text": "Seeing suppliers, plants, warehouses, carriers and shops as one system, so a saving in one place is not a bigger cost in another. It is [Supply chain coordination](coordination) applied to the design of the chain."
+    },
+    "re-engineering": {
+     "title": "Supply chain re-engineering",
+     "module": "module-5",
+     "lecture": "5.3",
+     "lecture_words": 2487,
+     "text": "Redesigning the network and not just tuning it. Decisions run from strategic (where to build) to tactical and daily ones (which route today). The [Total logistics cost](total-logistics-cost) shows whether the change paid off."
+    },
+    "cold-chain": {
+     "title": "Cold chain",
+     "module": "module-6",
+     "lecture": "6.2",
+     "lecture_words": 2931,
+     "text": "Storage and transport kept at a set temperature for goods that spoil. Costs are mostly fixed, so how full the store is decides whether expansion makes sense. Many shippers use [Logistics service providers](logistics-providers) for this."
+    },
+    "logistics-providers": {
+     "title": "Logistics service providers",
+     "module": "module-6",
+     "lecture": "6.1",
+     "lecture_words": 1286,
+     "text": "Firms that move and store goods for others. A shipper owns the goods; the provider earns from using trucks and space well. Choosing one is a [Make or buy](make-or-buy) decision."
+    },
+    "turnaround-time": {
+     "title": "Rail turnaround time",
+     "module": "module-6",
+     "lecture": "6.4",
+     "lecture_words": 2815,
+     "text": "How long a rake (a full set of wagons) takes to unload, load and be ready again. India's \"Engine on Load\" trial kept the engine waiting during loading to cut idle time. Faster turnaround gives more trips from the same assets. It is one of the few ways to improve the [Operating ratio](operating-ratio) without raising prices."
+    },
+    "mode-choice": {
+     "title": "Choosing a transport mode",
+     "module": "module-7",
+     "lecture": "7.2",
+     "lecture_words": 2262,
+     "text": "Rail, road and water differ in price, speed and reliability. A cheap, slow mode ties up more stock, so compare the [Total logistics cost](total-logistics-cost) and not only freight."
+    },
+    "operating-ratio": {
+     "title": "Operating ratio",
+     "module": "module-7",
+     "lecture": "7.1",
+     "lecture_words": 3544,
+     "text": "Operating costs as a share of revenue. Indian Railways runs close to 100%, so almost all it earns goes on running costs and little is left to invest."
+    },
+    "total-logistics-cost": {
+     "title": "Total logistics cost",
+     "module": "module-7",
+     "lecture": "7.2",
+     "lecture_words": 2262,
+     "text": "Freight plus the cost of stock: cycle stock from [order size](eoq), goods in transit and [Safety stock](safety-stock). It is the fair way to compare transport options."
+    },
+    "transhipment": {
+     "title": "Ports and transhipment",
+     "module": "module-7",
+     "lecture": "7.3",
+     "lecture_words": 3637,
+     "text": "Large mother ships need deep ports. When they cannot call directly, cargo is moved to smaller ships at another port, adding time and cost. Direct calls avoid this. It affects [Choosing a transport mode](mode-choice) for trade."
+    },
+    "facility-location": {
+     "title": "Facility location",
+     "module": "module-8",
+     "lecture": "8.3",
+     "lecture_words": 8167,
+     "text": "Choosing where a plant goes by weighing inbound cost from raw materials against outbound cost to customers. If materials lose weight in processing, it helps to be near the source. Uses the [Total logistics cost](total-logistics-cost)."
+    },
+    "service-supply-chain": {
+     "title": "A social supply chain: Akshaya Patra",
+     "module": "module-8",
+     "lecture": "8.1",
+     "lecture_words": 1620,
+     "text": "The kitchens cook school meals in the morning and must deliver them hot before lunch. The short time window and safety rules, not price, shape the design. An example of [Strategic fit](strategic-fit) with a social aim."
+    }
+   }
+  }
+ }
+}

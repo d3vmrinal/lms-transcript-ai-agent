@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- DEMO FILE. Lets people walk through the linked concept notes (OKF) that live in okf/.
+     The data comes from demo_okf_build.py. No AI runs on this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS AI Tutor: concept notes (OKF)</title>
+<meta name="description" content="Linked concept notes in Google's Open Knowledge Format, next to a RAG tutor: how concepts connect across lectures.">
+<link rel="stylesheet" href="demo_style.css">
+<script defer src="demo_okf.js"></script>
+</head>
+<body>
+<button id="open-side" type="button" aria-controls="side" aria-expanded="false">» Tap here to select courses</button>
+<aside id="side">
+  <h2>LMS AI Tutor</h2>
+  <div class="views"><a href="index.html">Ask (RAG)</a><a href="demo_okf.html" aria-current="page">Concepts (OKF)</a></div>
+  <div class="card">
+    <label for="course">Course</label>
+    <select id="course"></select>
+    <p id="term"></p>
+  </div>
+  <h3>All concepts</h3>
+  <div id="tree"></div>
+</aside>
+<main>
+  <p id="note"><b>What's this?</b> RAG searches long lectures. These are short notes, one per concept, linked to each other in Google's <a href="https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing" target="_blank" rel="noopener">Open Knowledge Format</a>. An AI can follow the links to connect ideas from different lectures.</p>
+  <div id="view" aria-live="polite"></div>
+</main>
+<form id="ask" autocomplete="off">
+  <div>
+    <input id="q" maxlength="200" aria-label="Find a concept" placeholder="How does beta affect WACC?">
+    <button type="submit" aria-label="Find">↑</button>
+  </div>
+  <p>Notes were drafted with AI help and can be wrong. Student project, not an official IIM Bangalore tool.</p>
+</form>
+</body>
+</html>

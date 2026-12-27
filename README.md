@@ -55,6 +55,29 @@ topic's words never occur in the chosen lectures, the tutor says so instead of g
 
 ---
 
+## Demo (always on, no setup)
+
+`docs/` is a small website for GitHub Pages with two parts. Nothing on it runs a model, so it's free and never sleeps.
+
+- **Ask (RAG):** real answers recorded from this tutor, with a "How it found this" view of the lectures it compared.
+  `demo_record.py` asks the questions; no answer is edited by hand.
+- **Concepts (OKF):** 118 short, linked concept notes from 4 courses in Google's
+  [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf). RAG finds the right
+  lecture; the notes show how ideas from different lectures connect. The files are in `okf/`, one folder per module.
+  They were drafted with AI help in new words, and the live tutor doesn't use them yet.
+
+Try it on your computer: `python3 -m http.server 8080 --directory docs` (Windows: `py` instead of `python3`), then open
+http://localhost:8080.
+
+| Command | What it does |
+|---|---|
+| `python demo_record.py` | records missing answers (needs Ollama and the lecture database) |
+| `python okf_check.py` | checks the notes' format and links |
+| `python demo_okf_build.py` | packs the notes for the website; run it after changing one |
+| `python test_demo.py` | checks the website's data, and that nothing is copied from a lecture |
+
+---
+
 ## Setup
 
 You need [Python 3.14](https://www.python.org/downloads/) and [Ollama](https://ollama.com).

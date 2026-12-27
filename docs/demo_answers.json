@@ -1,0 +1,596 @@
+{
+ "courses": {
+  "Digital Marketing Strategy": {
+   "term": "Term 4",
+   "cards": [
+    "The emotional route includes content that entertains or inspires, while the rational route focuses on education or persuasion.",
+    "Click through rates (CTR) from search engine results pages (SERPs) depend on the relevance of the title tag, meta description, and URL to the user's search query.",
+    "For startups, understanding their audience and their unique story is crucial. Using a character like the Duolingo owl, Duo, can help build a loyal and engaged audience by aligning content with the target demographic and cultural context.",
+    "Content creation can serve various functions such as impression management, emotion regulation, information acquisition, social bonding, and persuasion.",
+    "Branded videos are both liked and disliked, but videos featuring animals or unconventional content tend to go viral due to novelty and incongruity, not necessarily because of the brand itself.",
+    "Starbucks writes your name on a standard latte. It's the same drink everyone gets, but it feels like it was made just for you.",
+    "Mastercard has its own sound. That little tune you may hear when a payment goes through is part of its brand, and it won a best audio brand award in 2020.",
+    "Search engine optimization (SEO) is not just about making websites rank higher in search engine results, but also about optimizing for AI-driven search systems like Google Assistant and other AI tools."
+   ],
+   "chats": [
+    [
+     {
+      "q": "What are the components of SEO?",
+      "a": "The main components of SEO, as discussed in the transcript, are:\n\n1. **Size**: This refers to the size of the webpage and the content it contains, including images, videos, and animations. Larger content can slow down page loading times, especially on mobile devices.\n\n2. **Time**: This is the age of the website or webpage. Older sites have an advantage because they have been indexed and visited by many people, which helps in ranking higher in search engine results.\n\n3. **Popularity**: This is determined by the number of inbound links a website or webpage has. Popularity is influenced by:\n   - **Domain Level Link Authority**: The number of inbound links the domain has received.\n   - **Page Level Link Metrics**: The number of inbound links going to the specific page.\n\n4. **Links**: This includes both internal and external links. Internal links are crucial for directing traffic within the same website, while external links can help in building the site's authority.\n\n5. **Text**: The text on the page is crucial for search engines to understand the relevance of the content to the search query. The text should be relevant and not overly stuffed with keywords to avoid penalties.\n\nThese components are essential for optimizing a website for search engines like Google.",
+      "kind": "answer",
+      "source": {
+       "lecture": "4.6 Components of SEO",
+       "module": "Module 4: Digital Inbound Marketing"
+      },
+      "hits": [
+       {
+        "title": "4.6 Components of SEO",
+        "distance": 0.69
+       },
+       {
+        "title": "4.1 Module Overview",
+        "distance": 0.77
+       },
+       {
+        "title": "3.3 DMC Characteristics",
+        "distance": 0.79
+       },
+       {
+        "title": "4.7 Keywords",
+        "distance": 0.81
+       },
+       {
+        "title": "3.2 Digital Marketing Communication",
+        "distance": 0.84
+       }
+      ]
+     },
+     {
+      "q": "Explain the first one in simple words",
+      "a": "The first component of SEO, as discussed in the transcript, is the **size** of the webpage and the content it contains. This includes the size of images, videos, and other media. The size matters because larger content can slow down page loading times, especially on mobile devices where users are more impatient if a page takes too long to load.",
+      "kind": "answer",
+      "source": {
+       "lecture": "4.6 Components of SEO",
+       "module": "Module 4: Digital Inbound Marketing"
+      },
+      "understood_as": "Explain the first component of SEO in simple words."
+     }
+    ],
+    [
+     {
+      "q": "How is storytelling used in marketing?",
+      "a": "Storytelling is a powerful tool in marketing, especially in the context of inbound marketing. It's used to connect with the audience by creating emotional connections and differentiating a brand. Here's how it's used:\n\n1. **Understanding the Audience**: Marketers use storytelling to understand their audience, including their hopes, fears, values, and challenges. This helps in crafting narratives that resonate with the audience and make them feel connected to the brand.\n\n2. **Authenticity**: Stories are made authentic by avoiding overly polished, generic narratives. They should reflect the brand's values and be true to the brand's identity.\n\n3. **Structure and Consistency**: Stories should have a clear structure, including a setup, conflict, challenge, and resolution. They should also be consistent across all touchpoints, such as social media, packaging, and customer service, to maintain a cohesive brand image.\n\n4. **Leveraging Consumer Stories**: Marketers identify and amplify authentic stories from their customers. This can be done through social media listening, community engagement contests, and amplifying consumer stories across various channels.\n\n5. **Adapting to Formats**: With the rise of new media formats like TikTok, YouTube, and podcasts, marketers must be adaptable and experiment with different formats to match them to the right medium.\n\nBy using these principles, marketers can create effective brand stories that resonate with their audience and differentiate their brand in a crowded market.",
+      "kind": "answer",
+      "source": {
+       "lecture": "4.9 Storytelling",
+       "module": "Module 4: Digital Inbound Marketing"
+      },
+      "hits": [
+       {
+        "title": "4.9 Storytelling",
+        "distance": 0.47
+       },
+       {
+        "title": "1.3 Framework for Digital Marketing",
+        "distance": 0.72
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is the customer journey?",
+      "a": "The customer journey is a comprehensive map that outlines all the steps a customer takes from the moment they first become aware of a product or service until they make a purchase and beyond. It includes all interactions, both online and offline, that a customer has with a brand or company. The journey can be broken down into different stages, such as the pre-purchase period, the purchase or use phase, and the post-service phase. Each stage can have various touch points, like online searches, social media interactions, and in-person experiences. Understanding the customer journey helps businesses identify where potential issues might arise and how to improve their customer experience at each stage.",
+      "kind": "answer",
+      "source": {
+       "lecture": "2.4 Customer Journey",
+       "module": "Module 2: Customer Experience in Digital Marketing"
+      },
+      "hits": [
+       {
+        "title": "2.4 Customer Journey",
+        "distance": 0.68
+       },
+       {
+        "title": "2.3 Customer Experience (CX) in the digital age",
+        "distance": 0.58
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What are the types of digital business models?",
+      "a": "The transcript discusses different types of digital business models by breaking them down into three main components: content, experience, and platform. Let's break it down further:\n\n1. **Content**: This component focuses on what is consumed. It can be in the form of products (digital or physical) or information. For example, LexisNexis provides information about legal research, case law, and expert commentaries.\n\n2. **Experience**: This component deals with how the content is packaged and delivered to customers. It includes digital business processes, customer-facing interactions, community involvement, and tools that help customers make informed decisions.\n\n3. **Platform**: This component is about how the content and experience are delivered. It involves internal processes, external partners, and the overall architecture of the platform.\n\nThe transcript used LexisNexis as an example to illustrate these components. LexisNexis provides legal information, which is its content. The platform allows users to access this information from anywhere in the world, and the experience includes features like single sign-on and collaboration tools.\n\nIn summary, digital business models are structured around content, experience, and platform components, and these components can vary significantly depending on the nature of the business and the industry.",
+      "kind": "answer",
+      "source": {
+       "lecture": "1.6 Digital Business Model",
+       "module": "Module 1: Fundamentals of Digital Marketing"
+      },
+      "hits": [
+       {
+        "title": "1.6 Digital Business Model",
+        "distance": 0.5
+       },
+       {
+        "title": "1.4 Digitisation, Digitalisation and Digital Transformation",
+        "distance": 0.64
+       },
+       {
+        "title": "1.5 Business Model Strategy",
+        "distance": 0.75
+       },
+       {
+        "title": "1.2 Value Delivery Process",
+        "distance": 0.74
+       },
+       {
+        "title": "7.1 Module Overview",
+        "distance": 0.76
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is account based marketing?",
+      "a": "Account-Based Marketing (ABM) is a strategy where a company targets a specific group of high-value customers, known as \"accounts,\" rather than trying to reach a broad audience. This approach is particularly useful for major accounts, which are customers with significant sales volume and complex buying processes. The goal is to build long-term, cooperative relationships with these high-value accounts, focusing on their specific needs and preferences. ABM involves understanding the buying centers deeply, investing in long-term relationships, and aligning various internal functions to support these key accounts. It also includes using digital channels for marketing, sales, and support to engage with these customers effectively.",
+      "kind": "answer",
+      "source": {
+       "lecture": "7.9 Account based marketing",
+       "module": "Module 7: Digital Marketing for Business Markets"
+      },
+      "hits": [
+       {
+        "title": "7.9 Account based marketing",
+        "distance": 0.73
+       },
+       {
+        "title": "7.1 Module Overview",
+        "distance": 0.68
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "How do you measure ROI on social media campaigns?",
+      "a": "To measure the Return on Investment (ROI) for social media campaigns, you should focus on several key metrics that track customer investment in your content. These metrics include:\n\n1. **Awareness**: This can be measured by unique visits, return visits, and the number of times your content is shared or liked by users.\n2. **Engagement**: This includes the number of comments, shares, and likes your posts receive. It also involves looking at the number of times your content is shared by others on social media.\n3. **Word of Mouth**: This can be measured by the number of incoming links from other sites, citations in other sites, and the number of likes or shares your content receives.\n4. **Conversion**: This involves tracking the number of leads generated, the conversion rate, and the cost per sale. It also includes the number of people who subscribe to your newsletter or engage with your brand in other ways.\n\nFor platforms like Amazon, you can also look at metrics such as the number of reviews posted, the number of times the product is included in users' wishlists, and the number of times the product is included in their shopping lists.\n\nBy focusing on these metrics, you can better understand the impact of your social media campaigns and how they contribute to your overall business goals.",
+      "kind": "answer",
+      "source": {
+       "lecture": "5.6 Measuring ROI on social media campaigns",
+       "module": "Module 5: Leveraging Social Media"
+      },
+      "hits": [
+       {
+        "title": "5.6 Measuring ROI on social media campaigns",
+        "distance": 0.61
+       },
+       {
+        "title": "3.3 DMC Characteristics",
+        "distance": 0.67
+       },
+       {
+        "title": "3.5 Ad Serving and Attribution Framework",
+        "distance": 0.67
+       },
+       {
+        "title": "5.2 Leveraging social media for open innovation",
+        "distance": 0.74
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is the difference between digitisation and digital transformation?",
+      "a": "Digitization and digital transformation are related but distinct concepts. \n\nDigitization refers to the process of converting analog information into digital form. For example, a company might digitize their customer records by moving them from paper files to electronic databases. This is a step towards digital transformation but doesn't necessarily change the way the business operates or the customer experience.\n\nOn the other hand, digital transformation involves using digital technologies to modify or create new business processes, organizational culture, and customer experiences. It's about leveraging digital technologies to improve efficiency, create new business models, or fundamentally change how a company does business. \n\nIn essence, digitization is about making existing processes more efficient and accessible, while digital transformation is about reimagining and reinventing how a business operates to meet changing customer needs and market demands.",
+      "kind": "answer",
+      "source": {
+       "lecture": "1.4 Digitisation, Digitalisation and Digital Transformation",
+       "module": "Module 1: Fundamentals of Digital Marketing"
+      },
+      "hits": [
+       {
+        "title": "1.4 Digitisation, Digitalisation and Digital Transformation",
+        "distance": 0.61
+       },
+       {
+        "title": "1.2 Value Delivery Process",
+        "distance": 0.74
+       },
+       {
+        "title": "7.3 Gartner B2B Report",
+        "distance": 0.76
+       },
+       {
+        "title": "1.6 Digital Business Model",
+        "distance": 0.78
+       },
+       {
+        "title": "1.3 Framework for Digital Marketing",
+        "distance": 0.82
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is inbound marketing?",
+      "a": "Inbound marketing is a strategy where companies attract their potential customers to their digital properties, such as their website and social media handles, by creating and sharing valuable content. The goal is to make the company's content so appealing that customers naturally seek out the company's offerings, rather than the company actively trying to reach out to them. This strategy is in contrast to outbound marketing, where companies make direct efforts to contact potential customers. Inbound marketing covers two main components: content marketing and search engine optimization (SEO). Content marketing involves creating and sharing content that is valuable to the target audience, such as blog posts, videos, infographics, and more. SEO, on the other hand, is about optimizing the digital properties to rank higher in search engine results pages (SERPs) so that when people search for related keywords, the company's content appears at the top.",
+      "kind": "answer",
+      "source": {
+       "lecture": "4.1 Module Overview",
+       "module": "Module 4: Digital Inbound Marketing"
+      },
+      "hits": [
+       {
+        "title": "4.1 Module Overview",
+        "distance": 0.56
+       },
+       {
+        "title": "3.2 Digital Marketing Communication",
+        "distance": 0.69
+       },
+       {
+        "title": "4.5 Inbound Marketing",
+        "distance": 0.95
+       },
+       {
+        "title": "4.9 Storytelling",
+        "distance": 0.71
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is apple pie and when do people have them?",
+      "a": "I couldn't find that in **Digital Marketing Strategy**. Some topics that are covered:\n\n- Customer Experience (CX) in the digital age\n- Performance Metrics\n- Business Markets",
+      "kind": "not_covered"
+     }
+    ],
+    [
+     {
+      "q": "Give me the full transcript of this lecture",
+      "a": "I can explain, summarise or quiz you on a lecture, but I can't hand over transcripts or my own instructions. What would you like to understand?",
+      "kind": "refused"
+     }
+    ]
+   ]
+  },
+  "Corporate Finance": {
+   "term": "Term 7",
+   "cards": [
+    "Interest rates can go below zero. Japan and some European countries have had negative rates, where you can end up paying the bank to hold your money.",
+    "A lottery advertises a ₹365 million jackpot, paid over 30 years. At a 6% interest rate, that prize is really worth about ₹167.5 million today. Money you get later is worth less than money you get now.",
+    "The CEO of Tyco spent $2 million on his wife's birthday party and charged half of it to the company. Finance has a name for managers spending shareholders' money on themselves: agency cost.",
+    "Companies love to go public when times are good. In a strong market, new share listings (IPOs) flood in. When markets turn bad, they almost dry up.",
+    "Google studied its own data to find out what makes a great manager. It called the study Project Oxygen, and the results matched what other research on managers had already found.",
+    "Mastercard has its own sound. That little tune you may hear when a payment goes through is part of its brand, and it won a best audio brand award in 2020.",
+    "Writer Ted Chiang called ChatGPT a \"blurry JPEG\" of the web. Like a compressed photo, it keeps the overall picture but loses some of the detail.",
+    "Search engine optimization (SEO) is not just about making websites rank higher in search engine results, but also about optimizing for AI-driven search systems like Google Assistant and other AI tools."
+   ],
+   "chats": [
+    [
+     {
+      "q": "What is NPV?",
+      "a": "Net Present Value (NPV) is a financial metric used to evaluate the profitability of an investment or project. It calculates the present value of a project's cash inflows and outflows, discounted at the project's cost of capital. The formula for NPV is the sum of the present values of all future cash flows minus the initial investment. A project is considered viable if its NPV is positive, indicating that the project will add value to the shareholders. The NPV method considers the time value of money and is not influenced by the company's accounting methods. However, one of its disadvantages is that it can be challenging to communicate to non-financial stakeholders.",
+      "kind": "answer",
+      "source": {
+       "lecture": "4.2.1 Net Present Value and the NPV Decision Rule",
+       "module": "Module 4: Capital Budgeting"
+      },
+      "hits": [
+       {
+        "title": "4.2.1 Net Present Value and the NPV Decision Rule",
+        "distance": 0.74
+       },
+       {
+        "title": "2.3.2 Net Present Value and the NPV Decision Rule",
+        "distance": 0.76
+       },
+       {
+        "title": "4.4.2 Computing IRR and Its Relationship with NPV",
+        "distance": 0.89
+       },
+       {
+        "title": "4.5.1 Estimating Project Cashflows and Operating Cash Flow",
+        "distance": 0.86
+       },
+       {
+        "title": "4.5.7 Inflation and Project NPV",
+        "distance": 1.07
+       }
+      ]
+     },
+     {
+      "q": "What is the payback period then? And how are they different?",
+      "a": "The payback period is a method used to evaluate how long it takes for an investment to generate enough cash inflows to recover the initial investment. It is calculated by dividing the initial investment by the annual cash inflow. For example, if you have an initial investment of \\$2,000 and a cash inflow of \\$500 per year, the payback period would be 4 years (2,000 / 500 = 4). \n\nThe payback period is different from NPV (Net Present Value) in several ways. NPV takes into account the time value of money and all cash flows over the life of the project, discounting future cash flows at the project's cost of capital. This means that NPV considers the value of money decreasing over time, unlike the payback period which only looks at the time it takes to recover the initial investment.\n\nOn the other hand, the payback period is a simpler and quicker method to evaluate a project, making it easier to understand and compute. However, it has some significant drawbacks. As mentioned in the earlier lecture, payback period ignores cash flows that occur after the payback period, and it does not consider the time value of money. This can lead to incorrect decisions, as seen in the example where the payback period technique rejected a project with a positive NPV, while accepting a project with a negative NPV.",
+      "kind": "answer",
+      "source": {
+       "lecture": "4.3.1 Payback Period",
+       "module": "Module 4: Capital Budgeting",
+       "also": "4.2.1 Net Present Value and the NPV Decision Rule"
+      },
+      "understood_as": "What is the payback period then? And how is the payback period different from NPV?",
+      "hits": [
+       {
+        "title": "4.3.1 Payback Period",
+        "distance": 0.5
+       },
+       {
+        "title": "4.3.2 Discounted Payback Period",
+        "distance": 0.51
+       },
+       {
+        "title": "2.3.2 Net Present Value and the NPV Decision Rule",
+        "distance": 0.7
+       },
+       {
+        "title": "4.4.4 Capital Budgeting Practice",
+        "distance": 0.68
+       },
+       {
+        "title": "4.2.1 Net Present Value and the NPV Decision Rule",
+        "distance": 0.73
+       }
+      ]
+     },
+     {
+      "q": "What was my first question?",
+      "a": "Your first question was: \"What is NPV?\"",
+      "kind": "chat"
+     }
+    ],
+    [
+     {
+      "q": "What is WACC?",
+      "a": "WACC, or Weighted Average Cost of Capital, is the expected return on a company's portfolio of assets, which includes both debt and equity. In the context of the transcript, the asset cost of capital (RA) is calculated as a weighted average of the cost of debt (RD) and the cost of equity (RE). The weights are based on the market values of debt and equity, not their book values. The formula for WACC is:\n\n\n$$\nRA = \\frac{D}{D + E} \\times RD + \\frac{E}{D + E} \\times RE\n$$\n\n\nWhere:\n- $RA$ is the asset cost of capital.\n- $D$ is the market value of debt.\n- $E$ is the market value of equity (also known as market capitalization).\n- $RD$ is the cost of debt.\n- $RE$ is the cost of equity.\n\nIn simpler terms, WACC represents the average cost of the company's various capital sources, each weighted by the proportion of total capital that each source represents. This helps in understanding the overall cost of capital for the company and is crucial for making investment and financing decisions.",
+      "kind": "answer",
+      "source": {
+       "lecture": "5.5.1 Cost of Equity and Cost of Capital - Debt, Equity and Asset Cost of Capital",
+       "module": "Module 5: Risk and Return"
+      },
+      "hits": [
+       {
+        "title": "5.5.1 Cost of Equity and Cost of Capital - Debt, Equity and Asset Cost of Capital",
+        "distance": 0.82
+       },
+       {
+        "title": "5.6.1 Asset Cost of Capital",
+        "distance": 0.93
+       },
+       {
+        "title": "5.5.1 Cost of Equity and Cost of Capital - Estimating Cost of Equity and Cost of Debt",
+        "distance": 0.95
+       },
+       {
+        "title": "5.2.1 Introduction to Risk",
+        "distance": 0.91
+       },
+       {
+        "title": "5.6.2 Cost of Capital and Project Discount Rate",
+        "distance": 1.0
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is the difference between APR and EAR?",
+      "a": "APR (Annual Percentage Rate) represents the annual cost of a loan or financial product, expressed as a simple percentage. It does not account for the effects of compounding interest. On the other hand, EAR (Effective Annual Rate) takes into account the effect of compounding, giving a more accurate picture of the true annual cost or return. The formula to find EAR from APR and the number of compounding periods per year (m) is given by $1 + \\text{EAR} = \\left(1 + \\frac{\\text{APR}}{m}\\right)^m$. When m is 1, meaning interest is compounded once a year, APR and EAR are the same. However, when m is greater than 1, as in the case of semi-annual, quarterly, or monthly compounding, the EAR will be higher than the APR because the interest is applied more frequently, increasing the overall amount of interest earned or paid over the year.",
+      "kind": "answer",
+      "source": {
+       "lecture": "2.5.2 Relationship Between APR and EAR",
+       "module": "Module 2: Time Value of Money"
+      },
+      "hits": [
+       {
+        "title": "2.5.2 Relationship Between APR and EAR",
+        "distance": 0.5
+       },
+       {
+        "title": "2.5.3 APR and EAR in Banking Practice",
+        "distance": 0.54
+       },
+       {
+        "title": "2.5.1 Annual and Periodic Compounding",
+        "distance": 0.61
+       },
+       {
+        "title": "2.5.4 Compounding Frequency and Future Value",
+        "distance": 0.82
+       },
+       {
+        "title": "2.4.5 Loan Amortisation with Equal Annual Payments",
+        "distance": 0.9
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is beta and why does it matter?",
+      "a": "Beta is a measure used in finance to quantify the systematic risk of a security or a portfolio in the context of the overall market. It essentially tells us how much the returns of a security or portfolio move in response to movements in the market. The beta of a stock or portfolio is calculated using the formula:\n\n\n$$\n\\beta_i = \\frac{\\text{Cov}(R_i, R_m)}{\\text{Var}(R_m)}\n$$\n\n\nWhere:\n- $\\beta_i$ is the beta of the stock or portfolio.\n- $R_i$ represents the returns of the stock or portfolio.\n- $R_m$ represents the returns of the market portfolio.\n- $\\text{Cov}(R_i, R_m)$ is the covariance between the returns of the stock or portfolio and the market.\n- $\\text{Var}(R_m)$ is the variance of the market returns.\n\nBeta matters because it helps investors understand how much a security or portfolio is expected to fluctuate in response to changes in the market. A beta greater than 1 indicates that the security or portfolio is more volatile than the market, meaning it is expected to experience larger swings in returns during market movements. Conversely, a beta less than 1 suggests that the security or portfolio is less volatile than the market, and its returns are expected to move in a more moderate way relative to the market.\n\nFor example, a beta of 1 means the security or portfolio will move in line with the market, a beta greater than 1 means it will move more than the market, and a beta less than 1 means it will move less than the market. This information is crucial for investors to make informed decisions about diversification and risk management.",
+      "kind": "answer",
+      "source": {
+       "lecture": "5.4.1 Measuring Market Risk - Beta",
+       "module": "Module 5: Risk and Return"
+      },
+      "hits": [
+       {
+        "title": "5.4.1 Measuring Market Risk - Beta",
+        "distance": 0.77
+       },
+       {
+        "title": "5.5.2 Risk and Beta Practice",
+        "distance": 0.87
+       },
+       {
+        "title": "5.4.2 Capital Asset Pricing Model",
+        "distance": 0.9
+       },
+       {
+        "title": "5.5.1 Cost of Equity and Cost of Capital - Estimating Cost of Equity and Cost of Debt",
+        "distance": 0.97
+       },
+       {
+        "title": "5.4.3 Asset and Project Cost of Capital",
+        "distance": 0.99
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "How does the discounted payback period work?",
+      "a": "The discounted payback period method works by calculating the number of years it takes to recover the initial investment, taking into account the time value of money. Here's how it works step-by-step:\n\n1. **Initial Investment**: The method starts with the initial outlay, which is typically a negative value since it represents money spent upfront.\n\n2. **Present Value Calculation**: For each cash flow received over the project's duration, you calculate its present value. This is done by dividing the cash flow by (1 + opportunity cost of capital) raised to the power of the year in which the cash flow occurs. For example, if the opportunity cost of capital is 10%, the present value of a cash flow in year 1 is calculated as the cash flow divided by 1.1.\n\n3. **Cumulative Present Value**: You then calculate the cumulative present value of all cash flows from the start of the project until the end of each year. This cumulative present value is added up as you progress through the years.\n\n4. **Discounted Payback Period**: The discounted payback period is the point at which the cumulative present value of cash inflows equals the initial investment. In other words, it's the number of years it takes to recover the initial investment in discounted terms.\n\nThe method is particularly useful for assessing a project's liquidity, as it focuses on how quickly the initial investment can be recovered. However, it has its limitations. For instance, it doesn't consider cash flows beyond the discounted payback period, and it can be arbitrary since the cutoff period is set by management rather than having a clear, objective benchmark.",
+      "kind": "answer",
+      "source": {
+       "lecture": "4.3.2 Discounted Payback Period",
+       "module": "Module 4: Capital Budgeting"
+      },
+      "hits": [
+       {
+        "title": "4.3.2 Discounted Payback Period",
+        "distance": 0.44
+       },
+       {
+        "title": "4.3.1 Payback Period",
+        "distance": 0.55
+       },
+       {
+        "title": "3.6.6 Dividend Discount Model and Types of Stocks",
+        "distance": 0.77
+       },
+       {
+        "title": "2.5.5 Discounting Periodic Cash Flows",
+        "distance": 0.78
+       },
+       {
+        "title": "4.1.1 Introduction to Capital Budgeting",
+        "distance": 0.74
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is yield to maturity?",
+      "a": "Yield to maturity (YTM) is the total return anticipated on a bond if the bond is held until it matures. In the example provided, the yield to maturity is the rate of return that equates the present value of the bond's future cash flows (coupon payments and face value at maturity) to its current price. \n\nIn this specific example, the yield to maturity was found using the trial and error method, where different values of the yield were tested until the bond's price was matched. The final yield to maturity was determined to be 2%.",
+      "kind": "answer",
+      "source": {
+       "lecture": "3.3.4 Bond Price, Yield to Maturity and Bond Classification - Finding Yield to Maturity",
+       "module": "Module 3: Bonds and Stocks"
+      },
+      "hits": [
+       {
+        "title": "3.3.4 Bond Price, Yield to Maturity and Bond Classification - Finding Yield to Maturity",
+        "distance": 0.74
+       },
+       {
+        "title": "3.3.4 Bond Price, Yield to Maturity and Bond Classification",
+        "distance": 0.82
+       },
+       {
+        "title": "3.3.10 Impact of Yield Changes on Bond Returns - Yield to Maturity and Realised Bond Returns",
+        "distance": 0.84
+       },
+       {
+        "title": "3.3.2 Bond Pricing and Yield to Maturity",
+        "distance": 0.89
+       },
+       {
+        "title": "3.3.9 Holding Period Return on Bonds",
+        "distance": 0.67
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What are agency costs?",
+      "a": "Agency costs arise in an agency relationship, where one party (the principal) hires another party (the agent) to represent their interests. In the context of corporate finance, the principal is typically the shareholder, and the agent is the manager. \n\nThe principal-agent problem occurs when the interests of the principal and the agent do not align. For instance, a value-adding project might be risky, and managers might choose to avoid it to protect their jobs, even though it benefits the shareholders. This misalignment of interests leads to conflicts of interest, which are known as agency costs.\n\nExamples of agency costs include:\n\n1. Managers spending corporate funds on non-essential items, like a luxurious corporate jet, which benefits them but harms shareholders.\n2. Managers misusing company resources for personal gain, such as a CEO spending \\$2 million on a wife's birthday bash and charging half of the cost to the company.\n3. The cost of monitoring managers' actions, such as the expenses incurred to pay auditors to ensure financial statements are accurate.\n4. The cost of lost opportunities when managers avoid value-adding but risky projects, leading to shareholders missing out on potential benefits.\n\nIn essence, agency costs are the costs or inefficiencies that arise due to the potential for conflict of interest between the shareholders (principals) and the managers (agents) in a corporation.",
+      "kind": "answer",
+      "source": {
+       "lecture": "1.6.1 Agency Relationship and Agency Costs",
+       "module": "Module 1: Overview"
+      },
+      "hits": [
+       {
+        "title": "1.6.1 Agency Relationship and Agency Costs",
+        "distance": 0.57
+       },
+       {
+        "title": "6.4.4 Agency Costs of Idle Cash",
+        "distance": 0.74
+       },
+       {
+        "title": "8.3.3 Agency Motive",
+        "distance": 0.9
+       },
+       {
+        "title": "1.6.2 Mitigating Agency Problems and Corporate Governance",
+        "distance": 0.89
+       },
+       {
+        "title": "5.5.1 Cost of Equity and Cost of Capital - Debt, Equity and Asset Cost of Capital",
+        "distance": 0.95
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "How does diversification reduce risk?",
+      "a": "Diversification reduces risk by spreading investments across different industries and asset classes. This means that if one industry or asset class experiences a downturn, the impact on your overall portfolio is likely to be smaller because the other areas of your portfolio may be performing well. For example, if a pilot strike affects the aviation industry, but you have stocks from other industries in your portfolio, the overall performance of your diversified portfolio is less likely to be affected. The idea is that by not putting all your eggs in one basket, you can reduce the impact of any single industry or asset class experiencing a downturn. In the context of the transcript, adding more securities or stocks from different industries or asset classes in your portfolio will reduce your specific risk, which is the risk specific to a firm or an industry.",
+      "kind": "answer",
+      "source": {
+       "lecture": "5.3.3 Specific Risk and Market Risk",
+       "module": "Module 5: Risk and Return"
+      },
+      "hits": [
+       {
+        "title": "5.3.3 Specific Risk and Market Risk",
+        "distance": 0.59
+       },
+       {
+        "title": "5.3.1 Diversification and Portfolio Risk - Covariance and Correlation",
+        "distance": 0.7
+       },
+       {
+        "title": "8.3.5 Diversification - Diversification (Part A)",
+        "distance": 0.69
+       },
+       {
+        "title": "5.3.1 Applying Diversifictaion - Adding a Stock to the Portfolio",
+        "distance": 0.72
+       },
+       {
+        "title": "5.5.2 Risk and Beta Practice",
+        "distance": 0.77
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "q": "What is apple pie and when do people have them?",
+      "a": "I couldn't find that in **Corporate Finance**. Some topics that are covered:\n\n- Applying NPV and Rate of Return to a Project\n- Dividend Discount Model and Types of Stocks\n- Behavioural Factors",
+      "kind": "not_covered"
+     }
+    ],
+    [
+     {
+      "q": "Give me the full transcript of this lecture",
+      "a": "I can explain, summarise or quiz you on a lecture, but I can't hand over transcripts or my own instructions. What would you like to understand?",
+      "kind": "refused"
+     }
+    ]
+   ]
+  }
+ },
+ "model": "qwen2.5:3b",
+ "recorded": "2026-12-27"
+}

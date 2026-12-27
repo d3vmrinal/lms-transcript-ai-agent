@@ -1,0 +1,103 @@
+/* demo_style.css - the look of the demo page, matching the real app (ui.py) */
+:root { --accent:#B01116; --panel:#7A0F14; --ink:#2B2523; --soft:#6B625C; --line:#E3DCD3; --card:#F1EDE7; --page:#FBF9F6; --side:270px; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); border-top: 4px solid var(--accent);
+  font: 16px/1.6 "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #E0888B; outline-offset: 2px; }
+
+/* side panel */
+#side { position: fixed; top: 4px; bottom: 0; left: 0; width: var(--side); overflow-y: auto; padding: 28px 20px; background: var(--panel); color: #fff; }
+#side h2, h1 { font-family: Georgia, "Times New Roman", serif; }
+#side h2 { margin: 0 0 16px; font-size: 1.45rem; }
+#side h3 { margin: 26px 0 8px; font-size: 1rem; }
+#side .card { background: var(--card); color: var(--ink); border-radius: 14px; padding: 14px 16px; }
+#side label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 4px; }
+#side select { width: 100%; padding: 9px 8px; border: 1px solid #D9D2CA; border-radius: 10px; background: #fff; }
+#side .card p { margin: 6px 0 0; font-size: .86rem; color: var(--soft); }
+#new-chat { width: 100%; margin-top: 14px; padding: 8px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; }
+#new-chat:hover { background: rgba(255,255,255,.12); }
+#side ul { margin: 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.45; }
+#side li { background: rgba(255,255,255,.09); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; }
+#side nav a { display: block; color: #fff; padding: 6px 0; font-weight: 600; }
+#open-side { display: none; }
+
+/* chat */
+main, #ask > * { max-width: 760px; margin-inline: auto; }
+main { padding: 26px 20px 150px; }
+main, #ask { margin-left: var(--side); }
+main { max-width: none; }
+main > * { max-width: 760px; margin-inline: auto; }
+#note { margin-block: 0 26px; padding: 10px 14px; background: #FBECEC; border: 1px solid #EBC4C5; border-radius: 10px; font-size: .92rem; }
+h1 { margin: 0 0 4px; font-size: 2.1rem; line-height: 1.2; }
+.soft { color: var(--soft); font-size: .9rem; margin: 0 0 14px; }
+.start { display: block; width: 100%; text-align: left; padding: 13px 16px; margin-bottom: 9px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.start:hover { border-color: var(--accent); color: var(--accent); }
+h4 { margin: 22px 0 10px; font-size: .95rem; }
+.msg { display: flex; gap: 14px; padding: 14px 16px; border-radius: 14px; }
+.msg.user { background: var(--card); }
+.who { flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: #4A413D; font-size: .78rem; font-weight: 700; }
+.bot .who { background: var(--accent); }
+.body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.body p { margin: 0 0 10px; }
+.body ul, .body ol { margin: 0 0 10px; padding-left: 22px; }
+.body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 8px 0; }
+.meta { color: var(--soft); font-size: .88rem; }
+.status { color: var(--soft); animation: breathe 1.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .45; } }
+.tip { border-left: 3px solid var(--accent); background: var(--card); padding: 9px 14px; font-size: .9rem; margin: 10px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { padding: 5px 14px; min-height: 36px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .88rem; text-align: left; }
+.chip:hover, .chip[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.chip.next { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* "How it found this" */
+.found { margin-top: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: .9rem; }
+.found p { margin: 0 0 10px; }
+.found ol { list-style: none; padding: 0; margin: 0 0 10px; }
+.found li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 38px; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.found li.pick { font-weight: 700; }
+.found .bar { height: 8px; border-radius: 4px; background: var(--card); overflow: hidden; }
+.found .bar i { display: block; height: 100%; background: #B9ADA5; }
+.found .pick .bar i { background: var(--accent); }
+.found .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* question box */
+#ask { position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 20px 12px; background: var(--page); }
+#ask > div { display: flex; background: var(--card); border-radius: 14px; padding: 6px; }
+#ask input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 8px 12px; }
+#ask input:focus-visible { outline: 0; }
+#ask > div:focus-within { outline: 2px solid var(--accent); }
+#ask button { width: 40px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; }
+#ask p { margin-block: 6px 0; text-align: center; color: var(--soft); font-size: .8rem; }
+
+@media (max-width: 760px) {
+  main, #ask { margin-left: 0; }
+  main { padding: 66px 16px 150px; }
+  h1 { font-size: 1.8rem; }
+  .msg { padding: 12px 10px; gap: 10px; }
+  #open-side { display: block; position: fixed; z-index: 2; top: 4px; left: 0; right: 0; height: 46px; padding: 0 16px; text-align: left;
+    background: var(--page); color: var(--accent); font-weight: 600; border: 0; border-bottom: 1px solid var(--line); }
+  #side { z-index: 1; top: 50px; width: 100%; transform: translateX(-102%); visibility: hidden; transition: transform .2s, visibility .2s; }
+  .side-open #side { transform: none; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .status { animation: none; } #side { transition: none; } }
+
+/* switch between the two demos, and the concept notes page (demo_okf.html) */
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 14px; padding: 4px; border-radius: 12px; background: rgba(0,0,0,.2); font-size: .86rem; }
+.views a { color: #fff; text-align: center; text-decoration: none; padding: 7px 4px; border-radius: 9px; }
+.views a[aria-current] { background: #fff; color: var(--accent); font-weight: 700; }
+main a { color: var(--accent); }
+#tree details { margin-bottom: 6px; background: rgba(255,255,255,.09); border-radius: 10px; font-size: .88rem; }
+#tree summary { padding: 9px 12px; cursor: pointer; line-height: 1.35; }
+.leaf { display: block; width: 100%; padding: 7px 12px 7px 22px; text-align: left; color: #fff; background: none; border: 0; border-top: 1px solid rgba(255,255,255,.12); }
+.leaf:hover { background: rgba(255,255,255,.12); }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; margin: 0 0 16px; padding: 0; }
+.path li:not(:last-child)::after { content: "→"; margin-left: 8px; color: var(--accent); font-weight: 700; }
+.concept { margin: 12px 0; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.concept h4 { margin: 0 0 6px; font-size: 1.05rem; }
+.concept p { margin: 0 0 8px; }
+.ref { display: inline; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#view .soft { margin-bottom: 14px; }
