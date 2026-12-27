@@ -9,6 +9,7 @@ Uses a throwaway database and kill-switch file, so your real data is untouched.
 import os
 import sys
 import tempfile
+import time
 
 tmp = tempfile.mkdtemp()
 os.environ["APP_DB_PATH"] = os.path.join(tmp, "app.db")
@@ -34,21 +35,22 @@ def texts(at):
 
 T = 300
 
-# 1. Consent form blocks until answered
+def agree(app):
+    """Tap "I agree" once its countdown is over."""
+    app.session_state["notice_at"] = time.time() - 10
+    return [b for b in app.button if b.label == "I agree"][0].click().run()
+
+
+# 1. The notice comes first, and can't be agreed to before its countdown ends
 at = AppTest.from_file("tutor.py", default_timeout=T).run()
-check("starts on consent form", "no login" in texts(at) and len(at.chat_input) == 0)
-at.button[0].click().run()
-check("form refuses empty answers", "Please pick" in texts(at))
-def box(app, label):
-    return [b for b in app.selectbox if b.label == label][0]
-
-
-box(at, "Gender").select("Prefer not to say")
-box(at, "Age").select("21-23")
-box(at, "College year").select("2nd year")
-at.text_input[0].input("bengaluru")
-at.button[0].click().run()
-check("form saved -> chat shown", "visitor_id" in at.session_state and len(at.chat_input) == 1)
+check("starts with the notice", "no login" in texts(at) and "visitor_id" not in at.session_state)
+[b for b in at.button if b.label == "I agree"][0].click().run()
+check("too early: notice stays", "visitor_id" not in at.session_state)
+at.chat_input[0].set_value("What is SEO?").run()
+check("no questions before agreeing", at.session_state["messages"] == [])
+agree(at)
+check("agreed -> chat, notice gone", "visitor_id" in at.session_state and "no login" not in texts(at)
+      and len(at.chat_input) == 1)
 check("deadlines in sidebar", "Supply Chain & Logistics" in " ".join(str(m.value) for m in at.sidebar.markdown))
 check("placeholder courses hidden", "Course B" not in str(at.sidebar.selectbox[0].options))
 
@@ -101,7 +103,7 @@ check("password asked", len(at3.text_input) == 1 and len(at3.chat_input) == 0)
 at3.text_input[0].input("wrong"); at3.button[0].click().run()
 check("wrong password rejected", "Wrong password" in texts(at3))
 at3.text_input[0].input("classof2027"); at3.button[0].click().run()
-check("right password -> consent form", "no login" in texts(at3))
+check("right password -> notice", "no login" in texts(at3))
 at3b = AppTest.from_file("tutor.py", default_timeout=T).run()
 for _ in range(6):
     at3b.text_input[0].input("guess"); at3b.button[0].click().run()
@@ -135,8 +137,7 @@ if "--ollama-down" in sys.argv:
     import rag_engine
     rag_engine._client = None
     at5 = AppTest.from_file("tutor.py", default_timeout=T).run()
-    box(at5, "Gender").select("Female"); box(at5, "Age").select("18-20")
-    box(at5, "College year").select("1st year"); at5.button[0].click().run()
+    agree(at5)
     at5.chat_input[0].set_value("What is SEO?").run()
     last = at5.session_state["messages"][-1]["content"]
     check("Ollama down -> friendly error, not a crash", "isn't responding" in last and not at5.exception)

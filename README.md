@@ -32,7 +32,7 @@ request_queue.py           shared first-in-first-out queue, N workers
   ▼
 server.py                  front door: blocks bots, rate limits, security headers
   ▼
-app.py (Streamlit)         password → form → scope picker → chat, queue position,
+app.py (Streamlit)         password → notice → scope picker → chat, queue position,
                            "did you know" cards, deadline tracker, /admin kill switch
   ▼
 start.bat / start.sh       Ollama + app + Cloudflare tunnel = public link
@@ -94,7 +94,7 @@ With the virtual environment active (`venv\Scripts\activate` or `source venv/bin
 |---|---|
 | `python rag.py` | Terminal version of the tutor |
 | `python control.py off "Back at 9pm"` / `on` | Kill switch from the terminal |
-| `python storage.py` / `--export` | Usage summary / export form responses to CSV |
+| `python storage.py` / `--export` | Usage summary / export visits and stats to CSV |
 | `python deadlines.py` | Show upcoming deadlines |
 
 ### Going public
@@ -147,7 +147,7 @@ in `data/control.json`, so it survives restarts.
 | `python test_learnings.py` | card pool, rotation timing, fallbacks | no |
 | `python test_deadlines.py` | sorting, weekly roll-over, urgency | no |
 | `python test_security.py` (`--url http://localhost:8501` to attack a running app) | lockouts, prompt tricks, transcript copying, bots, private files | no |
-| `python test_app.py` | the whole web app clicked through: form, scope, chat, follow-up, logging, password, kill switch, admin | yes |
+| `python test_app.py` | the whole web app clicked through: notice, scope, chat, follow-up, logging, password, kill switch, admin | yes |
 
 ---
 
@@ -172,9 +172,8 @@ them elsewhere, and a slow, patient bot can pretend to be a normal browser. Chan
 ## Privacy
 
 - No login. Chats live only in the browser tab and are never saved.
-- Saved locally in `data/app.db` (never uploaded anywhere): the 4 form answers
-  (gender, age range, college year, city) and per-question stats (scope, lecture
-  used, timings). Question text is **not** stored unless `STORE_QUESTION_TEXT=1`.
+- Saved locally in `data/app.db` (never uploaded anywhere): when each visitor
+  started and per-question stats (scope, lecture used, timings). Question text is **not** stored unless `STORE_QUESTION_TEXT=1`.
 - Scraped course content, the DB, `.env` and `data/` are gitignored.
 
 ---

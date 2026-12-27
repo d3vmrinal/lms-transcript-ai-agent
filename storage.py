@@ -69,7 +69,8 @@ def _now():
 
 
 def save_visitor(gender, age_range, college_year, city):
-    """Store one form response. Returns the visitor_id for this browser session."""
+    """Count one visitor. Returns the visitor_id for this browser session. The four details came
+    from a form that no longer exists; new visitors are stored with them empty."""
     vid = uuid.uuid4().hex[:12]
     with _lock, _connect() as conn:
         conn.execute(
@@ -109,7 +110,7 @@ def summary():
             "SELECT COALESCE(course,'(all courses)'), COUNT(*) n FROM questions GROUP BY 1 ORDER BY n DESC LIMIT 5"
         ).fetchall()
         cities = c.execute(
-            "SELECT city, COUNT(*) n FROM visitors GROUP BY city ORDER BY n DESC LIMIT 5"
+            "SELECT city, COUNT(*) n FROM visitors WHERE city != '' GROUP BY city ORDER BY n DESC LIMIT 5"
         ).fetchall()
     return {"visitors": visitors, "questions": questions, "questions_today": today,
             "avg_answer_s": _r(avg[0]), "avg_wait_s": _r(avg[1]),

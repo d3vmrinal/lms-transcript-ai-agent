@@ -1,7 +1,7 @@
 """
 tutor.py - the page students use.
 
-Flow:  password -> consent + quick form -> pick term/course/module -> ask questions.
+Flow:  password -> chat, with a short notice to agree to -> pick term/course/module -> ask questions.
 Every question goes through the shared queue; while a user waits they see their
 place in line and a short "did you know" card. The card stays put while the answer
 is written, and afterwards a small button under the answer reopens it.
@@ -10,7 +10,7 @@ Per-user state lives in st.session_state (one per browser tab):
   session      rag_engine.Session (conversation memory)
   messages     chat history shown on screen
   active       the question currently being answered (survives page reruns)
-  visitor_id   row id of their form response
+  visitor_id   random id for this tab, set when they tap "I agree"
 """
 
 import re
@@ -35,7 +35,7 @@ TITLE = "LMS AI Tutor"
 ui.apply_style()
 
 # ------------------------------------------------------------------
-# 1. Gates: kill switch, password, consent form
+# 1. Gates: kill switch, password, notice
 # ------------------------------------------------------------------
 
 state = control.get_state()
@@ -61,31 +61,49 @@ if not password_gate("APP_PASSWORD", "app_ok", "Class password", allow_if_unset=
 load_engine()
 ui.fit_phone()
 
+# The real button is always red. A grey copy lies on top of it, counts (3) (2) (1) (0) and then
+# disappears, so the button turns red the moment it can be tapped.
+AGREE_AFTER_S = 3.5
+AGREE_WAIT = f"""
+<style>
+[data-testid="stDialog"]:has(.st-key-agree) {{ align-items: center; }}
+[data-testid="stDialog"]:has(.st-key-agree) > div {{ max-width: min(400px, calc(100vw - 32px)); }}
+[data-testid="stDialog"]:has(.st-key-agree) h2 {{ display: none; }}
+[data-testid="stDialog"]:has(.st-key-agree) section > div {{ padding: 24px; }}
+.st-key-agree {{ position: relative; }}
+.st-key-agree button {{ height: 48px; background: #B01116 !important; border: 2px solid #7A0F14 !important; }}
+.st-key-agree button, .st-key-agree button p {{ color: #fff !important; font-size: 1rem; font-weight: 600; }}
+.st-key-agree button:hover {{ background: #980E13 !important; }}
+.st-key-agree [data-testid="stElementContainer"]:has(.agree-wait) {{ position: absolute; inset: 0; height: 48px; pointer-events: none; }}
+.agree-wait {{ position: absolute; inset: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  background: #7D736D; border: 2px solid #4A413D; border-radius: 10px; color: #fff; font-size: 1rem; font-weight: 600;
+  cursor: not-allowed; pointer-events: auto; animation: agree-gone 0s {AGREE_AFTER_S}s forwards; }}
+.agree-count {{ display: inline-block; height: 1.5em; line-height: 1.5em; width: 1ch; overflow: hidden; text-align: center; }}
+.agree-count i {{ display: block; font-style: normal; animation: agree-count 4s steps(4) forwards; }}
+@keyframes agree-gone {{ to {{ visibility: hidden; }} }}
+@keyframes agree-count {{ to {{ transform: translateY(-6em); }} }}
+</style>
+<div class="agree-wait" aria-hidden="true"><span style="white-space:pre">I agree (</span><span
+ class="agree-count"><i>3<br>2<br>1<br>0</i></span>)</div>
+"""
+
+
+@st.dialog("Before you start", dismissible=False)
+def notice():
+    st.markdown("There's no login. Your chat stays in this tab and is gone when you close it, and your "
+                "questions aren't saved. We only keep anonymous usage stats.")
+    shown = st.session_state.setdefault("notice_at", time.time())
+    with st.container(key="agree"):
+        agreed = st.button("I agree", type="primary", width="stretch")
+        st.html(AGREE_WAIT)
+    if agreed and time.time() - shown >= AGREE_AFTER_S - 0.5:       # the page's clock can run slightly ahead
+        too_many = security.forms_per_ip.hit(visitor_ip())          # still let them in, just don't count them
+        st.session_state.visitor_id = uuid.uuid4().hex[:12] if too_many else storage.save_visitor("", "", "", "")
+        st.rerun()
+
+
 if "visitor_id" not in st.session_state:
-    if st.session_state.get("app_ok"):
-        st.title(TITLE)
-    with st.form("intro"):
-        st.markdown("**Four quick questions, then you're in**")
-        c1, c2 = st.columns(2)
-        gender = c1.selectbox("Gender", ["Female", "Male", "Non-binary", "Prefer not to say"], index=None)
-        age = c2.selectbox("Age", ["Under 18", "18-20", "21-23", "24-26", "27+", "Prefer not to say"], index=None)
-        year = c1.selectbox("College year", ["1st year", "2nd year", "3rd year", "4th year",
-                                             "Graduated", "Prefer not to say"], index=None)
-        city = c2.text_input("City (optional)", placeholder="e.g. Bengaluru", max_chars=40)
-        st.caption("There's no login. Your chat stays in this tab and is gone when you close it, and your "
-                   "questions aren't saved. We keep these answers and anonymous usage stats, such as the "
-                   "course picked and how long answers took.")
-        if st.form_submit_button("I understand, let's start", type="primary", width="stretch"):
-            if not (gender and age and year):
-                st.error("Please pick an option for gender, age and college year "
-                         "('Prefer not to say' is fine).")
-            elif security.forms_per_ip.hit(visitor_ip()):
-                st.error("Too many sign-ups from this network. Please try again in a few minutes.")
-            else:
-                st.session_state.visitor_id = storage.save_visitor(gender, age, year, city)
-                st.rerun()
-    st.caption(ui.FOOTER)
-    st.stop()
+    notice()
 
 # ------------------------------------------------------------------
 # 2. Per-user state
@@ -303,8 +321,11 @@ typed = st.chat_input("Ask about your lectures..." if course else
                       "Select a term and course for better answers" if ui.on_phone() else
                       "Select a term and course on the left for better answers", disabled=busy,
                       max_chars=security.MAX_QUESTION_CHARS)
+with st.bottom:
+    st.caption("Answers can be wrong, so check the lecture. Student project, not an official IIM Bangalore tool.",
+               text_alignment="center")
 question = re.sub(r"\s+", " ", typed or starter or "").strip()[:security.MAX_QUESTION_CHARS]
-if question:
+if question and "visitor_id" in ss:
     start_area.empty()
     ss.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
