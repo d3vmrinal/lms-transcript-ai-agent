@@ -30,7 +30,6 @@ check("lock ends after 15 min", lim.hit("a", t + 901) == 0)
 for i in range(30):
     S.login_failed("ADMIN_PASSWORD", f"10.0.0.{i}")
 check("admin locks even when every guess uses a new address", S.login_wait("ADMIN_PASSWORD", "10.9.9.9") > 0)
-check("...without locking students out", S.login_wait("APP_PASSWORD", "10.9.9.9") == 0)
 
 # 2. Addresses
 check("IPv6 neighbours count as one visitor",

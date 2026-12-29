@@ -7,9 +7,10 @@ Wraps app.py with a small layer that sees every request before Streamlit does:
   - limits how fast one address can make requests
   - security headers (no embedding in other sites, no content sniffing)
 
-Polite bots obey robots.txt and rude ones can fake a browser name, so this layer
-is a filter, not the lock. The lock is APP_PASSWORD: nothing from the lectures is
-sent to anyone who hasn't entered it.
+Polite bots obey robots.txt and rude ones can fake a browser name, so this layer is a
+filter, not a lock. The tutor is open to anyone with the link. What protects the lectures
+is that transcripts are never sent: see CopyGuard and looks_like_dump in security.py, and
+the question limits. Only /admin has a password.
 """
 
 import re

@@ -37,16 +37,15 @@ if (Test-Path .env) {
 if (-not $env:NUM_WORKERS) { $env:NUM_WORKERS = "1" }
 
 if (-not $Local) {
-    # Never open a public link with missing, default, short or shared passwords
+    # Never open a public link with a missing, default or short admin password
     $env:PUBLIC_MODE = "1"
-    foreach ($name in "APP_PASSWORD", "ADMIN_PASSWORD") {
+    foreach ($name in @("ADMIN_PASSWORD")) {
         $value = [Environment]::GetEnvironmentVariable($name, "Process")
         if (-not $value -or $value -like "change-me*") {
             Stop-WithMessage "Not opening a public link: $name is not set. Edit .env (copy .env.example to .env if it doesn't exist)."
         }
         if ($value.Length -lt 10) { Stop-WithMessage "Not opening a public link: $name is too short (use at least 10 characters)." }
     }
-    if ($env:APP_PASSWORD -ceq $env:ADMIN_PASSWORD) { Stop-WithMessage "Not opening a public link: the two passwords are the same." }
 }
 
 # ---- 2. Python environment --------------------------------------------------

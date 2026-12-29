@@ -1,7 +1,7 @@
 """
 tutor.py - the page students use.
 
-Flow:  password -> chat, with a short notice to agree to -> pick term/course/module -> ask questions.
+Flow:  chat, with a short notice to agree to -> pick term/course/module -> ask questions.
 Every question goes through the shared queue; while a user waits they see their
 place in line and a short "did you know" card. The card stays put while the answer
 is written, and afterwards a small button under the answer reopens it.
@@ -26,7 +26,7 @@ import rag_engine as eng
 import security
 import storage
 import ui
-from app_state import get_queue, load_engine, password_gate, visitor_ip
+from app_state import get_queue, load_engine, visitor_ip
 from request_queue import WAITING, QueueClosed, QueueFull
 
 URGENCY_ICON = {"overdue": "🔴", "today": "🔴", "soon": "🟠", "this_week": "🟡", "later": "⚪"}
@@ -35,7 +35,7 @@ TITLE = "LMS AI Tutor"
 ui.apply_style()
 
 # ------------------------------------------------------------------
-# 1. Gates: kill switch, password, notice
+# 1. Gates: kill switch, notice
 # ------------------------------------------------------------------
 
 state = control.get_state()
@@ -46,16 +46,6 @@ if not state["online"]:
     st.title(TITLE)
     st.warning("**The tutor is offline right now.**\n\n" +
                (state["message"] or "It'll be back soon. Please check again later."))
-    st.stop()
-
-if not st.session_state.get("app_ok"):
-    intro = st.empty()
-    with intro.container():
-        st.title(TITLE)
-        st.markdown("Ask about your IIMB DBE lectures and get answers drawn from the actual "
-                    "transcripts, with the source lecture named.")
-if not password_gate("APP_PASSWORD", "app_ok", "Class password", allow_if_unset=True):
-    st.caption(ui.FOOTER)
     st.stop()
 
 load_engine()

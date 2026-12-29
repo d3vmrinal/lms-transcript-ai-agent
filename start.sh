@@ -18,15 +18,14 @@ chmod 700 data
 NUM_WORKERS="${NUM_WORKERS:-1}"
 export NUM_WORKERS
 if [[ "$MODE" != "--local" ]]; then
-  # Never open a public link with missing, default, short or shared passwords
+  # Never open a public link with a missing, default or short admin password
   export PUBLIC_MODE=1
   bad=""
-  for name in APP_PASSWORD ADMIN_PASSWORD; do
+  for name in ADMIN_PASSWORD; do
     val="${!name:-}"
     if [[ -z "$val" || "$val" == change-me* ]]; then bad="$name is not set"; break; fi
     if (( ${#val} < 10 )); then bad="$name is too short (use at least 10 characters)"; break; fi
   done
-  [[ -z "$bad" && "$APP_PASSWORD" == "$ADMIN_PASSWORD" ]] && bad="the two passwords are the same"
   if [[ -n "$bad" ]]; then
     echo "❌ Not opening a public link: $bad."
     echo "   Edit .env (cp .env.example .env if it doesn't exist), then run this again."

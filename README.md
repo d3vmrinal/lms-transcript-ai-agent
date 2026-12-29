@@ -32,7 +32,7 @@ request_queue.py           shared first-in-first-out queue, N workers
   ▼
 server.py                  front door: blocks bots, rate limits, security headers
   ▼
-app.py (Streamlit)         password → notice → scope picker → chat, queue position,
+app.py (Streamlit)         notice → scope picker → chat, queue position,
                            "did you know" cards, deadline tracker, /admin kill switch
   ▼
 start.bat / start.sh       Ollama + app + Cloudflare tunnel = public link
@@ -91,7 +91,7 @@ py -3.14 -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
 venv\Scripts\python chroma_db.py       # builds the LMS_VectorDB folder in your user folder
-copy .env.example .env                 # then set the two passwords in it
+copy .env.example .env                 # then set the admin password in it
 ```
 
 **Mac / Linux**
@@ -101,7 +101,7 @@ python3.14 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
 python chroma_db.py                    # builds ~/LMS_VectorDB
-cp .env.example .env                   # then set the two passwords in it
+cp .env.example .env                   # then set the admin password in it
 ```
 
 ## Running it
@@ -129,7 +129,7 @@ account + a domain ("named tunnel").
 While public:
 - keep the laptop **plugged in** with the lid open; the start script stops it from sleeping
 - long busy stretches heat a laptop up and slow it down, more so without a fan
-- keep `APP_PASSWORD` set: the content is IIMB course material, meant for classmates
+- **anyone with the link can use the tutor**, there is no password; go offline from `/admin` when you're done
 
 ### Kill switch from your phone
 Open `<public link>/admin`, enter `ADMIN_PASSWORD`, tap **Go offline**. New
@@ -151,7 +151,7 @@ in `data/control.json`, so it survives restarts.
 | Re-scrape / re-index | `lms_bot.py` → `clean_pipeline.py` → `st_chunk_pipeline.py` → `embedder.py` → `chroma_db.py` |
 
 ### Settings (environment variables / `.env`)
-`APP_PASSWORD`, `ADMIN_PASSWORD`, `NUM_WORKERS` (default 1), `OLLAMA_MODEL`
+`ADMIN_PASSWORD`, `NUM_WORKERS` (default 1), `OLLAMA_MODEL`
 (default `qwen2.5:3b`), `NUM_CTX` (default 16384), `CHROMA_PATH`
 (default `~/LMS_VectorDB`), `STORE_QUESTION_TEXT` (default off).
 
@@ -170,7 +170,7 @@ in `data/control.json`, so it survives restarts.
 | `python test_learnings.py` | card pool, rotation timing, fallbacks | no |
 | `python test_deadlines.py` | sorting, weekly roll-over, urgency | no |
 | `python test_security.py` (`--url http://localhost:8501` to attack a running app) | lockouts, prompt tricks, transcript copying, bots, private files | no |
-| `python test_app.py` | the whole web app clicked through: notice, scope, chat, follow-up, logging, password, kill switch, admin | yes |
+| `python test_app.py` | the whole web app clicked through: notice, scope, chat, follow-up, logging, kill switch, admin password | yes |
 
 ---
 
@@ -178,17 +178,17 @@ in `data/control.json`, so it survives restarts.
 
 | Threat | Defence |
 |---|---|
-| Guessing a password | 5 wrong tries per address = 15-minute lock; admin also locks after 30 wrong tries in total. Admin logs out after 30 minutes |
-| Weak or missing password | The start script refuses to open a public link; the app also stays closed |
-| Changing a password | Not possible from the web. Passwords exist only in `.env` on the host computer |
-| Scrapers and AI crawlers | The page source holds no content; lectures are only used after the password. Known bots get a 403, plus robots.txt and no-index headers |
+| Guessing the admin password | 5 wrong tries per address = 15-minute lock, and 30 wrong tries in total. Admin logs out after 30 minutes |
+| Weak or missing admin password | The start script refuses to open a public link; the admin page stays closed |
+| Changing the admin password | Not possible from the web. It exists only in `.env` on the host computer |
+| Scrapers and AI crawlers | The page source holds no lecture content. Known bots get a 403, plus robots.txt and no-index headers |
 | Tricking the AI into dumping lectures | Obvious requests are refused, and `CopyGuard` stops any answer that copies about 50 words in a row |
-| Flooding | 10 questions per 5 min per tab, 40 per 10 min per address, at most 25 people in line |
+| Flooding | 20 questions per 5 min per tab, 40 per 10 min per address, at most 25 people in line |
 | Leaking code or files | Errors are hidden from visitors; no project file is served |
 
-**What this can't stop:** someone who has the class password can still read answers and paste
-them elsewhere, and a slow, patient bot can pretend to be a normal browser. Change
-`APP_PASSWORD` if it spreads. Locked yourself out? Restart the app.
+**What this can't stop:** the tutor has no password, so anyone with the link can read answers and paste
+them elsewhere, and a slow, patient bot can pretend to be a normal browser. If that happens, go offline
+from `/admin`. Locked yourself out of admin? Restart the app.
 
 ---
 

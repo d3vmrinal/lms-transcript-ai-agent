@@ -96,28 +96,22 @@ at2 = AppTest.from_file("tutor.py", default_timeout=T).run()
 check("offline page shown", "Back at 9pm" in texts(at2) and len(at2.chat_input) == 0)
 control.set_state(True)
 
-# 8. Access password
-os.environ["APP_PASSWORD"] = "classof2027"
+# 8. The tutor is open on a public link, but admin keeps its password and its lock
+os.environ["PUBLIC_MODE"] = "1"
 at3 = AppTest.from_file("tutor.py", default_timeout=T).run()
-check("password asked", len(at3.text_input) == 1 and len(at3.chat_input) == 0)
-at3.text_input[0].input("wrong"); at3.button[0].click().run()
-check("wrong password rejected", "Wrong password" in texts(at3))
-at3.text_input[0].input("classof2027"); at3.button[0].click().run()
-check("right password -> notice", "no login" in texts(at3))
-at3b = AppTest.from_file("tutor.py", default_timeout=T).run()
+check("public link: no password, notice first", len(at3.text_input) == 0 and "no login" in texts(at3))
+os.environ["ADMIN_PASSWORD"] = "classof2027"
+at3b = AppTest.from_file("admin.py", default_timeout=T).run()
+check("admin still asks for its password", len(at3b.text_input) == 1 and "ONLINE" not in texts(at3b))
 for _ in range(6):
     at3b.text_input[0].input("guess"); at3b.button[0].click().run()
 check("6 wrong guesses -> locked", "Too many wrong tries" in texts(at3b))
-at3c = AppTest.from_file("tutor.py", default_timeout=T).run()
+at3c = AppTest.from_file("admin.py", default_timeout=T).run()
 at3c.text_input[0].input("classof2027"); at3c.button[0].click().run()
 check("a new tab doesn't get around the lock", "Too many wrong tries" in texts(at3c))
 import security                                        # noqa: E402
-security.login_failures.clear(("APP_PASSWORD", "local"))
-del os.environ["APP_PASSWORD"]
-os.environ["PUBLIC_MODE"] = "1"
-at3d = AppTest.from_file("tutor.py", default_timeout=T).run()
-check("public link without a password stays closed", len(at3d.chat_input) == 0 and len(at3d.selectbox) == 0)
-del os.environ["PUBLIC_MODE"]
+security.login_failures.clear(("ADMIN_PASSWORD", "local"))
+del os.environ["ADMIN_PASSWORD"], os.environ["PUBLIC_MODE"]
 
 # 9. Admin page + phone kill switch
 at4 = AppTest.from_file("admin.py", default_timeout=T).run()
